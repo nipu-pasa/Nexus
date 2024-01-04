@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_subscription_hold_id,access.sale.subscription.hold,model_sale_subscription_hold,,1,1,1,1

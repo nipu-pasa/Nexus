@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+ <record model="ir.ui.view" id="view_action_create_position_appraisal_form">
+            <field name="name">create.position.appraisal.form</field>
+            <field name="model">kra.template.wiz.job</field>
+            <field name="arch" type="xml">
+                <form string="Job Position Appraisal">
+                    <sheet>		                	
+                        <group> 
+                            <field name="department_employee_ids"  widget="many2many_tags"/>
+                        </group>
+                       
+                        
+                    </sheet>
+                    <footer>
+                        <button name="create_bulk_appraisal_position" type="object" string="Create" class="oe_highlight"/>
+                            or
+                        <button special="cancel" string="Cancel"/>
+                    </footer>
+
+                </form>
+            </field>
+        </record> 
+        <record model="ir.actions.act_window" id="action_create_job_appraisal">
+            <field name="name">Department Wizard</field>
+            <field name="res_model">kra.template.wiz.job</field>
+            <field name="view_mode">form</field>
+        </record>
+
+            </data>
+</odoo>

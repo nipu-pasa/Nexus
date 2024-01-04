@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+          <!-- ***************[POS Config]*************** -->
+        <record id="bi_branch_pos.point_of_sale_configuration_access" model="ir.rule">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="bi_branch_pos.point_of_sale_configuration_access_manager" model="ir.rule">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="pos_config_branch_multi_branch_rule" model="ir.rule">
+            <field name="name">POS Config Multi Branch Rule</field>
+            <field name="model_id" ref="point_of_sale.model_pos_config"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('pos_branch_ids','=',False),('pos_branch_ids','in',user.branch_ids.ids)]</field>
+        </record>
+    </data>
+</odoo>

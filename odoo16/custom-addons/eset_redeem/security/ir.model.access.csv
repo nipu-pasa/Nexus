@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_subscription_details,subscription_details,model_subscription_details,,1,0,0,0
+access_subscription_details_portal,subscription_details_portal,model_subscription_details,base.group_portal,1,0,0,0
+access_master_licenses,master_licenses,model_master_licenses,,1,1,1,1
+access_master_licenses_portal,master_licenses_portal,model_master_licenses,base.group_portal,1,0,0,0
+access_activation_key_details,activation_key_details,model_activation_key_details,,1,1,1,1
+access_activation_key_details_portal,activation_key_details_portal,model_activation_key_details,base.group_portal,1,0,0,0
+access_eset_decrypt_wizard,eset_decrypt_wizard,model_eset_decrypt_wizard,,1,1,1,1
+access_eset_cancel_wizard,eset_cancel_wizard,model_eset_cancel_wizard,,1,1,1,1
+access_eset_cancel_code,eset_cancel_code,model_eset_cancel_code,,1,1,1,1

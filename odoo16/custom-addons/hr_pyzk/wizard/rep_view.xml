@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="attendance_xls_report_wizard" model="ir.ui.view">
+            <field name="name">atten.reporting.fnl.wizard</field>
+            <field name="model">atten.reporting.fnl</field>
+            <field name="arch" type="xml">
+                <form string="Excel Report">
+                    <field name="state" invisible="1"/>
+                    <div states="get">
+                         <group>
+                            <field name="invoice_data" colspan="4" invisible="1"/>
+                            <field name="file_name" filename="invoice_data" colspan="4"/>
+                         </group>
+                    </div>
+                    <div states="choose">
+                      <p class="oe_grey">
+                      Do You want to Print Attendance Report ?
+                      </p>
+                    <group>
+                        <field name="date_from" required="1"/>
+                        <field name="date_to" required="1"/>
+                        <field name="rep_type" required="1"/>
+                        <field name="dev_usr_ids" widget="many2many_tags" attrs="{'invisible': [('rep_type','=', 'daily')],'required': [('rep_type','!=', 'daily')] }"/>
+                    </group>
+                    </div>
+                    <footer states="choose">
+                        <button string="Generate Report"
+                            class="btn-primary"
+                            name="action_invoice_report"
+                            type="object"/>
+                        <button string="Cancel"
+                            class="btn-default"
+                            special="cancel" />
+                    </footer>
+                    <footer states="get">
+                        <button special="cancel" string="Cancel" class="oe_highlight" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+         <!-- <record id="attendance_xls_report_wizard1" model="ir.ui.view">
+            <field name="name">atten.reporting.wizards</field>
+            <field name="model">atten.reporting</field>
+            <field name="arch" type="xml">
+                <form string="Excel Report">
+                    <field name="state" invisible="1"/>
+                    <div states="get">
+                         <group>
+                            <field name="invoice_data" colspan="4" invisible="1"/>
+                            <field name="file_name" filename="invoice_data" colspan="4"/>
+                            
+                        </group>
+                    </div>
+                    <div states="choose">
+                      <p class="oe_grey">
+                      Do You want to Print Employee Attendance Report ?
+                      </p>
+                      <group>
+                     <field name="dev_usr_id" />
+                     <field name="date_from" />
+                     <field name="date_to" />
+                    </group>
+                    </div>
+                    <footer states="choose">
+                        <button string="Generate Report"
+                            class="btn-primary"
+                            name="action_invoice_report1"
+                            type="object"/>
+                        <button string="Cancel"
+                            class="btn-default"
+                            special="cancel" />
+                    </footer>
+                    <footer states="get">
+                        <button special="cancel" string="Cancel" class="oe_highlight" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+	 -->
+        <record id="action_view_attendance_xls1" model="ir.actions.act_window">
+            <field name="name">Attendance Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">atten.reporting.fnl</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="attendance_xls_report_wizard"/>
+            <field name="target">new</field>
+        </record>
+         <!-- <record id="action_view_attendance_xls" model="ir.actions.act_window">
+            <field name="name">Employee's Attendance Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">atten.reporting</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="attendance_xls_report_wizard"/>
+            <field name="target">new</field>
+        </record> -->
+	
+        <menuitem name="Daily Attendance Report"
+                  id="o_child"
+                  parent="wizards_sub_menu"
+                  sequence="101"
+                  action="action_view_attendance_xls1"/> 
+        <!-- <menuitem name="Employee Attendance Report"
+                  id="o_child1"
+                  parent="wizards_sub_menu"
+                  sequence="102"
+                  action="action_view_attendance_xls1"/>  -->
+	  
+              <!-- <record model="ir.actions.server" id="ir_value_invoice_reporting">
+              <field name="model_id" ref="invoice_xls_report.model_invoice_report" />
+              <field name="name">Excel Invoice</field>
+
+              <field name="value" eval="'ir.actions.act_window,%d'%action_view_invoice_xls"/>
+
+              <field name="model">invoice.reporting</field>
+          </record> -->
+          <!-- <act_window id="action_invoice_excel" key2="client_action_multi"
+      			name="Excel Report " res_model="invoice.reporting" src_model="crm.lead"
+      			view_mode="form" target="new" /> -->
+
+</odoo>

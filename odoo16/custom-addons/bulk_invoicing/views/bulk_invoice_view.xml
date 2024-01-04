@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record model="ir.ui.view" id="students_partners_tree">
+            <field name="name">Students</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <tree string="Students">
+                    <field name="name"/>
+                    <field name="student_id"/>
+                    <field name="londonmet_id"/>
+                    <field name="college_id"/>
+                    <field name="admission_date"/>
+                    <field name="gender"/>
+                    <field name="citizenship_number"/>
+                    <field name="birthdate"/>
+                    <field name="college_email_1"/>
+                    <field name="college_email_2"/>
+                    <field name="father_number" optional="hide"/>
+                    <field name="mother_number" optional="hide"/>
+                    <field name="father_name" optional="hide"/>
+                    <field name="mother_name" optional="hide"/>                    
+                    <field name="user_id" invisible="1"/>
+                    <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                </tree>
+            </field>
+        </record>
+                
+        <record id="view_res_partner_students_filter" model="ir.ui.view">
+            <field name="name">res.partner.select</field>
+            <field name="model">res.partner</field>
+            <field name="priority">50</field>
+            <field name="arch" type="xml">
+                <search string="Students Partners">
+                    <field name="name"
+                       filter_domain="['|', '|', ('name', 'ilike', self), ('parent_id', 'ilike', self), ('ref' , '=', self)]"/>
+                    <field name="category_id"/>
+                    <field name="class_name"/>
+                    <field name="student_id"/>
+                    <!-- <field name="semester"/> -->
+                    <filter name="all_students" string="Students" domain="[('category_id.name', 'in', ['student', 'Student'])]"/>
+                    <group expand="0" string="Group By" colspan="10" col="8">
+                        <filter string="Gender" name="gender" domain="[]" context="{'group_by' : 'gender'}"/>
+                        <filter string="Course" name="class" domain="[]" context="{'group_by' : 'class_name'}"/>
+                        <filter string="Intake" name="intake" domain="[]" context="{'group_by' : 'intake'}"/>
+                        <filter string="Level" name="level" domain="[]" context="{'group_by' : 'level'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_students_partners">
+            <field name="name">Students</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">kanban,tree,form,activity</field>
+            <field name="search_view_id" ref="view_res_partner_students_filter"/>
+            <field name="context">{"search_default_all_students": 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                  Add a new Students
+                </p><p>
+                  Odoo helps you easily track all activities related to a students: 
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_students_partners_view_tree">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="students_partners_tree"/>
+            <field name="act_window_id" ref="action_students_partners"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_students_partners_view_form">
+            <field name="sequence" eval="3"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="base.view_partner_form"/>
+            <field name="act_window_id" ref="action_students_partners"/>
+        </record>
+         <record model="ir.actions.act_window.view" id="action_students_partners_view_kanban">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="base.res_partner_kanban_view"/>
+            <field name="act_window_id" ref="action_students_partners"/>
+        </record>
+        <menuitem name="Students" id="menu_students" sequence="0" action="action_students_partners" web_icon="bulk_invoicing,static/src/images/students.png"/>
+
+
+        <record model="ir.ui.view" id="view_student_partner_form">
+            <field name="name">res.partner.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <data>
+                    <xpath expr="//span[@name='address_name']" position="attributes">
+                        <attribute name="attrs">{'invisible': []}</attribute>
+                    </xpath>
+
+                    <xpath expr="//field[@name='parent_id']" position="attributes">
+                        <attribute name="invisible">1</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='company_type']" position="attributes">
+                        <attribute name="invisible">1</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='function']" position="attributes">
+                        <attribute name="invisible">1</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='website']" position="attributes">
+                        <attribute name="attrs">{'invisible': [('is_company', '=', False)]}</attribute>
+                    </xpath>
+                     <xpath expr="//field[@name='vat']" position="attributes">
+                        <attribute name="attrs">{'invisible': [('is_company', '=', False)]}</attribute>
+                    </xpath>  
+                    <xpath expr="//page[@name='contact_addresses']" position="attributes">
+                        <attribute name="attrs">{'invisible': [('is_company', '=', False)]}</attribute>
+                    </xpath> 
+                    <xpath expr="//page[@name='sales_purchases']" position="attributes">
+                        <attribute name="attrs">{'invisible': [('is_company', '=', False)]}</attribute>
+                    </xpath>    
+                    <xpath expr="//page[@name='accounting']" position="attributes">
+                        <attribute name="attrs">{'invisible': [('invoicing_setup', '=', False)]}</attribute>
+                    </xpath>                                                                                                     
+                        <xpath expr="//form//notebook" position="before">
+                            <group name="container_row_2">
+                                <group name="ids" string="IDs">
+                                    <field name="student_id"/>
+                                    <field name="londonmet_id"/>
+                                    <field name="college_id"/>
+                                </group>
+                                <group name="general" string="General Information">
+                                    <field name="gender"/>
+                                    <field name="birthdate"/>
+                                    <field name="citizenship_number"/>
+                                    <field name="college_email_1"/>
+                                    <field name="college_email_2"/>   
+                                </group>
+                                <group name="college" string="College Information">
+                                    <field name="admission_date" attrs="{'required': [('required_condition', '=', True)]}"/>  
+                                    
+                                    <field name="intake" attrs="{'required': [('required_condition', '=', True)]}"/>   
+                                    <field name="class_name" attrs="{'required': [('required_condition', '=', True)]}"/>  
+                                    <field name="level" attrs="{'required': [('required_condition', '=', True)]}"/>
+                                    <field name="required_condition" invisible='1'/>      
+                                                  
+                                </group>
+                             
+                            
+                                <group name="family_details" string="Family Details">
+                                    <field name="father_number"/>
+                                    <field name="mother_number"/>
+                                    <field name="guardian_number"/>
+                                    <field name="father_name"/>      
+                                    <field name="mother_name"/>                                
+                                </group>
+                                <group>
+                                <field name="invoicing_setup" widget="boolean_toggle"/>
+                                </group>
+                            </group>    
+                        </xpath>    
+                        <!-- </page> -->
+                    
+                </data>
+            </field>
+        </record>
+
+        <record id="action_class_config" model="ir.actions.act_window">
+            <field name="name">Course</field>
+            <field name="res_model">college.programme</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_create">
+                    Click to create a new programme.
+                </p>
+            </field>
+        </record>
+
+        <record id="action_billing_period_config" model="ir.actions.act_window">
+            <field name="name">Billing Period</field>
+            <field name="res_model">billing.period</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_create">
+                    Click to create a new Billing Period.
+                </p>
+            </field>
+
+        </record>
+
+        
+
+
+        <!-- <record id="action_type_config" model="ir.actions.act_window">
+            <field name="name">Course Types</field>
+            <field name="res_model">college.programmetype</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_create">
+                    Click to create a new programme type.
+                </p>
+            </field>
+        </record> -->
+
+        <record id="action_label_config" model="ir.actions.act_window">
+            <field name="name">Level</field>
+            <field name="res_model">student.level</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_create">
+                    Click to create a new level.
+                </p>
+            </field>
+        </record>
+
+        <record id="action_intake_config" model="ir.actions.act_window">
+            <field name="name">Intake</field>
+            <field name="res_model">student.intake</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_create">
+                    Click to create a new intake.
+                </p>
+            </field>
+        </record>
+
+        <record id="semester_update_form_view" model="ir.ui.view">
+            <field name="name">semester_update.form.view</field>
+            <field name="model">update.semester.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="partner_id" widget="many2many_tags" domain="[('category_id.name','in',['student','Student'])]"/>
+                            <!-- <field name="new_semester"/> -->
+                            <field name="new_level"/>
+                        </group>
+                        <group>
+                        <field name="filter_option"/>
+                        <field name="course_id" attrs="{'invisible': [('filter_option', '!=', 'course_id')]}"/>
+                        <field name="level" attrs="{'invisible': [('filter_option', '!=', 'level')]}"/>
+                        <field name="intake" attrs="{'invisible': [('filter_option', '!=', 'intake')]}"/>
+                        <!-- <field name="semester" attrs="{'invisible': [('filter_option', '!=', 'semester')]}"/> -->
+                        </group>
+                        </sheet>
+                <footer>        
+                <button name="action_update_sem" string="Update" type="object" class="btn-primary" groups="account.group_account_invoice" />
+                </footer>
+                </form>
+            </field>
+        </record>
+
+    <record id="semester_update_action" model="ir.actions.act_window">
+        <field name="name">Semester Update</field>
+        <field name="res_model">update.semester.wizard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_semester_log_form" model="ir.ui.view">
+                <field name="name">Progression.log.form</field>
+                <field name="model">semester.log</field>
+                <field name="arch" type="xml">
+                    <form string="Progression Log">
+                        <!-- <header>
+                            <button name="action_view_partner" string="View Partner" type="object" icon="fa-eye"/>
+                        </header> -->
+                        <sheet>
+                            <group>
+                                <field name="partner_id"/>
+                                <!-- <field name="old_semester"/> -->
+                                <!-- <field name="new_semester"/> -->
+                                <field name="old_level"/>
+                                <field name="new_level"/>
+                                <field name="date"/>
+                            </group>
+                        </sheet>
+                    </form>
+                </field>
+            </record>
+
+            <!-- Tree View -->
+            <record id="view_semester_log_tree" model="ir.ui.view">
+                <field name="name">Progression.log.tree</field>
+                <field name="model">semester.log</field>
+                <field name="arch" type="xml">
+                    <tree string="Progression Log">
+                        <field name="partner_id"/>
+                        <!-- <field name="old_semester"/> -->
+                        <!-- <field name="new_semester"/> -->
+                        <field name="old_level"/>
+                        <field name="new_level"/>
+                        <field name="date"/>
+                    </tree>
+                </field>
+            </record>
+
+            <!-- Action -->
+            <record id="action_progression_log" model="ir.actions.act_window">
+                <field name="name">Progression Log</field>
+                <field name="res_model">semester.log</field>
+                <field name="view_mode">tree,form</field>
+               
+            </record>
+
+            <record id="action_semester_log_2" model="ir.actions.act_window">
+                <field name="name">Progression Log</field>
+                <field name="res_model">semester.log</field>
+                <field name="view_mode">tree,form</field>
+               <field name="domain">[('partner_id', '=', active_id)]</field>
+               
+            </record>
+
+            <record id="student_payment_option_action" model="ir.actions.act_window">
+                <field name="name">Payment</field>
+                <field name="res_model">account.payment</field>
+                <field name="view_mode">tree,form,kanban</field>
+            </record>
+
+            <record id="student_outstanding_report_action" model="ir.actions.act_window">
+                <field name="name">Outstanding Report</field>
+                <field name="res_model">account.move.line</field>
+                <field name="view_mode">tree,form,kanban</field>
+                <field name="domain">["|", "&amp;", ("account_id.account_type", "=", "asset_receivable"), ("account_id.non_trade", "=", False), "&amp;", ("account_id.account_type", "=", "liability_payable"), ("account_id.non_trade", "=", False)]</field>
+                <field name="context">{'search_default_posted':1, 'search_default_group_by_partner': 1}</field>
+            </record>
+
+            <!-- Menu Item -->
+            <menuitem id="menu_semester_log_list" name="Progression Logs" parent="menu_students" action="action_progression_log"/>
+
+    <menuitem id="menu_students_configuration" parent="menu_students" name="Configuration" sequence="35" groups="account.group_account_invoice">
+        <menuitem id="menu_class_config" name="Course" action="action_class_config" groups="account.group_account_invoice" sequence="0"/>
+        <menuitem id="menu_billing_peiod_config" name="Billing Period" action="action_billing_period_config" groups="account.group_account_invoice" sequence="1"/> 
+        <!-- <menuitem id="menu_type_config" name="Course Types" action="action_type_config" groups="account.group_account_invoice" sequence="1"/> -->
+        <menuitem id="menu_label_config" name="Level" action="action_label_config" groups="account.group_account_invoice" sequence="2"/>
+        <menuitem id="menu_intake_config" name="Intake" action="action_intake_config" groups="account.group_account_invoice" sequence="3"/>
+    </menuitem>
+
+
+    <menuitem id="menu_semester_update" name="Update Levels"
+              parent="menu_students"
+              action="semester_update_action" sequence="5"
+              groups="base.group_user"/>
+    <menuitem
+        id="menu_payments"
+        name="Payment"
+        parent="menu_students"
+        action="student_payment_option_action"
+        groups="base.group_user"
+        /> 
+
+    <menuitem
+        id="menu_outstanding_report"
+        name="Outstanding Report"
+        parent="menu_students"
+        action="student_outstanding_report_action"
+        groups="base.group_user"
+        />             
+</odoo>   

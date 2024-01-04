@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_res_partner_family,res_partner_family,model_res_partner_family,,1,1,1,1
+access_res_partner_relation,res_partner_relation,model_res_partner_relation,,1,1,1,1
+access_res_partner_passport_type,res_partner_passport_type,model_res_partner_passport_type,,1,1,1,1
+access_res_partner_visa_type,res_partner_visa_type,model_res_partner_visa_type,,1,1,1,1
+access_household_staff_id,access_household_staff,model_household_staff,,1,1,1,1
+access_household_pet_id,access_household_pet,model_household_pet,,1,1,1,1
+access_household_staff_position_id,access.household.staff.position,model_household_staff_position,,1,1,1,1
+access_country_calling_code_id,access.country.calling.code,model_country_calling_code,,1,1,1,1
+access_member_number_configuration_id,access.member.number.configuration.id,model_member_number_configuration,,1,1,0,0
+access_vehicle_color,access_vehicle_color,model_vehicle_color,,1,1,1,1
+access_country_nationality_id,access.country.nationality,model_country_nationality,,1,1,1,1
+access_household_pet_details_wizard_id,access.household.pet.details.wizard,model_household_pet_details_wizard,,1,1,1,1
+access_household_staff_details_wizard_id,access.household.staff.details.wizard,model_household_staff_details_wizard,,1,1,1,1

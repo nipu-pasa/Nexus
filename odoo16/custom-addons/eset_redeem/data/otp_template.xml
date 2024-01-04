@@ -1,0 +1,249 @@
+<odoo>
+    <data noupdate="0">
+        <template id="eset_redeem_otp_template_view" name="OTP Verify">
+            <t t-call="website.layout">
+                <div id="wrap" class="oe_structure oe_empt">
+                    <section class="s_title o_colored_level s_parallax_no_overflow_hidden pt32 pb40" data-vcss="001" data-snippet="s_title" data-scroll-background-ratio="0" data-name="Title" style="background-color: rgba(0, 143, 120, 0.1) !important;">
+                        <div class="container">
+                            <h1 style="text-align: center;">
+                                <b>Get ESET Activation Code</b>
+                            </h1>
+                            <!--<p style="text-align: center;">For product inquiries, technical support, and other questions, here are all the ways you can contact us.</p>-->
+                        </div>
+                    </section>
+                    <div class="container" style="margin-top:30px;">
+                        <div class="OTPFORM">
+                            <form action="/GetActivationCode/key" method="post" enctype="multipart/form-data">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <div class="title text-center">
+                                    <h2>
+                                        <b>OTP Verification</b>
+                                    </h2>
+                                    <p class="info">An OTP (One-Time Password) has been sent to your registered email address. 
+                            
+                            
+                                        <br/>
+ To proceed, please enter the OTP in the designated field below to verify your identity.
+                        
+                        
+                                    </p>
+                                    <p> If you haven't received the OTP, please check your spam folder or click on the resend OTP button. </p>
+                                </div>
+                                <div class="container" style="max-width: 550px;">
+                                    <div class="form-group row">
+                                        <div class="col-md-12">
+                                            <label class="col-form-label " for="otp">OTP Code:</label>
+                                            <input type="text" name="otp" id="otp" required="True" class="form-control" placeholder="Enter OTP Code from your Email"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <div class="col-md-12">
+                                            <label class="col-form-label  " for="name">Enter device name where you will use this Activation Code.</label>
+                                            <input type="text" t-att-value="name" name="name" id="name" required="True" class="form-control" placeholder="eg. My Personal Laptop / My Phone / Home PC, etc."/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <div class="offset-md-4 col-md-4">
+                                            <button type="submit" class="btn btn-primary btn-block">Verify</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="offset-md-4 col-md-4 text-center">
+                                        <a href="#" id="resend-otp">
+                                            <b>Resend OTP</b>
+                                        </a>
+                                    </div>
+                                    <div class="offset-md-4 col-md-4 text-center mt-5" style="display:none" id="countdown_div">
+                                        <p style="color:red">You can request the OTP again in
+                                            <span id="otp-countdown">180</span> seconds...
+                                        </p>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <section class="s_heading_5 pt32 pb0 o_colored_level" data-name="Heading - 5" style="background-image: none;">
+                        <div class="container">
+                            <div class="row justify-content-center s_nb_column_fixed s_col_no_bgcolor">
+                                <div class="col-12 col-lg-8 text-center">
+                                    <div class="s_title" data-name="Title">
+                                        <div class="s_hr text-left pt32 pb32" data-name="Separator">
+                                            <hr class="s_hr_1px s_hr_solid border-600 w-100 mx-auto"/>
+                                        </div>
+                                        <h2 class="s_title_default">Do you need assistance?</h2>
+                                    </div>
+                                    <p class="lead">Our team of experts is always here to solve your issues.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="s_icon_block_12 pb24 pt0 o_colored_level" data-name="Icon Block - 12" style="background-image: none;">
+                        <div class="container">
+                            <div class="row justify-content-center p-3 s_nb_column_fixed s_col_no_bgcolor" data-original-title="" title="" aria-describedby="tooltip393572">
+                                <div class="col-12 col-sm-6 col-lg-4 icon-block text-center" data-original-title="" title="" aria-describedby="tooltip654861">
+                                    <div class="te_slide_border text-left">
+                                        <section class="card-body o_colored_level" style="background-image: none;" data-original-title="" title="" aria-describedby="tooltip939965">
+
+                                            <p class="card-text te_three_columns_para" data-original-title="" title="" aria-describedby="tooltip227103">
+                                                <span style="font-weight: bolder;">For Helpdesk:</span>
+                                            </p>
+                                            <p class="card-text te_three_columns_para" data-original-title="" title="" aria-describedby="tooltip227103">Create a support ticket.</p>
+                                            <p class="card-text te_three_columns_para" data-original-title="" title="" aria-describedby="tooltip227103">
+                                                <a href="/helpdesk">Go to HelpDesk<font size="2pt;">
+                                                    <i class="fa fa-chevron-right"/>
+                                                </font>
+                                            </a>
+                                            <br/>
+                                            <br/>
+                                        </p>
+                                        <p class="card-text te_three_columns_para" data-original-title="" title="" aria-describedby="tooltip227103">
+                                            <span style="font-weight: bolder;">For WhatsApp / Call / Text:</span>
+                                            <br/>
+                                            <br/>
+                                            <a href="https://wa.me/9779801132770">+977-9801132770</a>
+                                            <br/>
+                                            <a href="https://wa.me/9779801132771">+977-9801132771</a>
+                                            <br/>
+                                        </p>
+                                        <div class="s_btn pt16 pb16" data-name="Buttons" data-original-title="" title="" aria-describedby="tooltip926618">
+                                            <b>
+                                                <a href="https://wa.me/9779801132771" data-original-title="" title="">Chat in WhatsApp&amp;nbsp;
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                                    <font size="2pt;">
+                                                        <i class="fa fa-chevron-right"/>
+                                                    </font>
+                                                </a>
+                                            </b>
+                                            <p class="card-text te_three_columns_para">
+                                                <br/>
+                                            </p>
+
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+
+    <!-- OTP Validation Failed -->
+    <template id="opt_validation_failed" name="OTP Validation Failed">
+        <script>
+            function goBack() {
+            window.history.back();
+            }
+        </script>
+        <t t-call="website.layout">
+            <div id="wrap">
+                <div class="oe_structure"/>
+                <section class="s_title o_colored_level s_parallax_no_overflow_hidden pt32 pb40" data-vcss="001" data-snippet="s_title" data-scroll-background-ratio="0" data-name="Title" style="background-color: rgba(0, 143, 120, 0.1) !important;">
+                    <div class="container">
+                        <h1 style="text-align: center;">
+                            <b>Get ESET Activation Code</b>
+                        </h1>
+                    </div>
+                </section>
+                <section class="s_text_block text-center" data-name="Text block">
+                    <div class="container pb32">
+
+                        <div class="row">
+                            <div class="col-lg-12 pt32 pb32">
+                                <h1 class="text-center" style="color:#b00f0f;">
+                                    <b>We are Sorry!
+                                    </b>
+                                </h1>
+                                <h4 class="text-center">
+                        We cannot process your request at this time. <br/>
+It seems your One-Time Password (OTP) is invalid / expired.
+                                </h4>
+                                <p class="lead pt16">To proceed, please verify the OTP and resubmit your request. </p>
+                                <p class="lead pt8">Thank you for your understanding and cooperation.</p>
+                                <br/>
+                                <button class="btn btn-primary" onclick="goBack()">Try Again</button>
+                                <br/>
+                            </div>
+                            <div class="container">
+                                <section class="s_heading_5 pt32 pb0 o_colored_level" data-name="Heading - 5" style="background-image: none;">
+                                    <div class="row justify-content-center s_nb_column_fixed s_col_no_bgcolor">
+                                        <div class="col-12 col-lg-8 text-center">
+                                            <div class="s_title" data-name="Title">
+                                                <div class="s_hr text-left pt32 pb32" data-name="Separator">
+                                                    <hr class="s_hr_1px s_hr_solid border-600 w-100 mx-auto"/>
+                                                </div>
+                                                <h5 class="s_title_default">If you believe this is not correct, please feel free to contact us for further assistance</h5>
+                                            </div>
+                                            <p class="lead">Our team of experts is always here to solve your issues.</p>
+                                        </div>
+                                    </div>
+                                </section>
+                                <section class="s_icon_block_12 pb24 pt0 o_colored_level" data-name="Icon Block - 12" style="background-image: none;">
+                                    <div class="container">
+                                        <div class="row justify-content-center p-3 s_nb_column_fixed s_col_no_bgcolor" data-original-title="" title="" aria-describedby="tooltip393572">
+                                            <div class="col-12 col-sm-6 col-lg-4 icon-block text-center" data-original-title="" title="" aria-describedby="tooltip654861">
+                                                <div class="te_slide_border text-left">
+                                                    <section class="card-body o_colored_level" style="background-image: none;" data-original-title="" title="" aria-describedby="tooltip939965">
+                                                        <p class="card-text te_three_columns_para" data-original-title="" title="" aria-describedby="tooltip227103">
+                                                            <span style="font-weight: bolder;">For Helpdesk:</span>
+                                                        </p>
+                                                        <p class="card-text te_three_columns_para" data-original-title="" title="" aria-describedby="tooltip227103">Create a support ticket.</p>
+                                                        <p class="card-text te_three_columns_para" data-original-title="" title="" aria-describedby="tooltip227103">
+                                                            <a href="/helpdesk">Go to HelpDesk<font size="2pt;">
+                                                                <i class="fa fa-chevron-right"/>
+                                                            </font>
+                                                        </a>
+                                                        <br/>
+                                                        <br/>
+                                                    </p>
+                                                    <p class="card-text te_three_columns_para" data-original-title="" title="" aria-describedby="tooltip227103">
+                                                        <span style="font-weight: bolder;">For WhatsApp / Call / Text:</span>
+                                                        <br/>
+                                                        <br/>
+                                                        <a href="https://wa.me/9779801132770">+977-9801132770</a>
+                                                        <br/>
+                                                        <a href="https://wa.me/9779801132771">+977-9801132771</a>
+                                                        <br/>
+                                                    </p>
+                                                    <div class="s_btn pt16 pb16" data-name="Buttons" data-original-title="" title="" aria-describedby="tooltip926618">
+                                                        <b>
+                                                            <a href="https://wa.me/9779801132771" data-original-title="" title="">Chat in WhatsApp&amp;nbsp;
+                                                                <font size="2pt;">
+                                                                    <i class="fa fa-chevron-right"/>
+                                                                </font>
+                                                            </a>
+                                                        </b>
+                                                        <p class="card-text te_three_columns_para">
+                                                            <br/>
+                                                        </p>
+
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="oe_structure"/>
+        </div>
+    </t>
+</template>
+</data>
+</odoo>

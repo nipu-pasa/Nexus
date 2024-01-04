@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <report
+            id="kra_evaluation_wiz_report"
+            string="Evaluation Report"
+            model="kra.evaluation.wiz"
+            report_type="qweb-pdf"
+            file="performance_evaluation_rating.kra_eval"
+            name="performance_evaluation_rating.kra_eval"
+        />
+
+    </data>
+</openerp>

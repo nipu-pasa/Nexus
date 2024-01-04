@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<templates id="partner_customization" inherit_id="point_of_sale.template" xml:space="preserve">
+		<!-- PartnerListScreen -->
+		<t t-extend="PartnerScreenHiddenCustom" t-inherit="point_of_sale.PartnerListScreen" t-inherit-mode="extension" owl="1">
+			
+			<xpath expr="//table//thead//tr//th[3]" position="replace">
+                <th>Email</th>
+            </xpath>
+		</t>
+        <t t-extend="PartnerLine" t-inherit="point_of_sale.PartnerLine" t-inherit-mode="extension" owl="1">
+            <xpath expr="//button[hasclass('edit-partner-button')]" position="replace">
+            </xpath>
+        </t>
+        <t t-extend="PartnerLineScreen" t-inherit="point_of_sale.PartnerLine" t-inherit-mode="extension" owl="1">
+            <xpath expr="//td[3]" position="replace">
+                <td>
+                    <div>
+                        <t t-esc="props.partner.email or ''"/>
+                    </div>
+                </td>
+            </xpath>
+        </t>
+    </templates>

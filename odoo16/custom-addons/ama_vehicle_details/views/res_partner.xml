@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Membership Details Page Form View -->
+        <record model="ir.ui.view" id="ama_membership_vechile_view">
+            <field name="name">ama.membership.vechile_view</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="ama_membership.ama_membership_view" />
+            <field name="priority" eval="11" />
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='membership-edit']/div[@id='household_pet_line_id']" position='after'>
+                    <separator string="Vechile Details"/>
+                    <button 
+                        name="%(vehicle_details_wizard_action)d"
+                        string="New"
+                        class="oe_highlight"
+                        type="action"
+                    />
+                    <div>
+                        <field name="vechile_ids" nolabel="1" mode="tree">
+                            <tree editable="bottom" create="False">
+                                <field name="vechile_name"/>
+                                <field name="make"/>
+                                <field name="plate_no"/>
+                                <field name="color"/>
+                            </tree>
+                        </field>
+                    </div>
+                    <!-- <div attrs="{'invisible': [('parent_id','=',False)]}">
+                        <p>Vechile Details settings are managed on <button name="open_commercial_entity" type="object" string="the parent member" class="oe_link"/></p>
+                    </div> -->
+                </xpath>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

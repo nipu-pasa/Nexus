@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+		<record id="nexus_hr_employee_contract_overtime_inherit_from_view" model="ir.ui.view">
+			<field name="name">HR Employee Overtime</field>
+			<field name="model">hr.contract</field>
+			<field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+			<field name="arch" type="xml">
+				<field name="hr_responsible_id" position="after">
+					<field name="ot_rate_normal"/>
+					<field name="ot_rate_weekend"/>
+				</field>
+			</field>
+		</record>
+
+
+	</data>
+</odoo>

@@ -1,0 +1,10 @@
+<!-- <?xml version="1.0" encoding="UTF-8"?>
+<templates id="pos_reports_template_dup" inherit_id="point_of_sale.template" xml:space="preserve">
+    <t t-name="ReceiptScreen_modify" t-inherit="point_of_sale.ReceiptScreen" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[@class='pos-receipt-container']" position="after">
+            <div class="pos-receipt-container" t-ref="order-receipt">
+                <OrderReceipt order="currentOrder"/>
+            </div>
+        </xpath>
+    </t>
+</templates> -->

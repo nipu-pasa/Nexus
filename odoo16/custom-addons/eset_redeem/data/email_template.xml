@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<odoo>
+    <data noupdate="1">
+        <record id="email_template_signup_otp_valid" model="mail.template">
+            <field name="name">ESET Subscription Email</field>
+            <field name="email_from">ESET Nepal</field>
+            <field name="subject">ESET OTP Code</field>
+            <field name="email_to">{{object.email}}</field>
+            <field name="model_id" ref="model_subscription_details"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="body_html" type="html">
+                <section class="s_banner_15 pt16 pb16 o_colored_level" data-snippet="s_banner_15" data-name="Banner - 15" style="padding:16px 0 16px 0;box-sizing:border-box;position:relative;background-image: none;">
+                    <table cellspacing="0" cellpadding="0" border="0" width="100%" align="center" role="presentation" style="padding: 0px 16px; margin: 0px auto; box-sizing: border-box; max-width: 1140px; width: 100%; position: relative; border-collapse: collapse; text-align: inherit; font-size: unset; line-height: unset;">
+                        <tbody style="vertical-align: top;">
+                            <tr class="s_col_no_bgcolor s_nb_column_fixed" style="margin:0 -16px 0 -16px;box-sizing:border-box;">
+                                <td colspan="12" width="100%" style="padding:0 16px 0 16px;box-sizing:border-box;max-width:100%;width:100%;position:relative;">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <div class="container" style="padding:0 16px 0 16px;margin:0 auto 0 auto;box-sizing:border-box;max-width:1140px;width:100%;" width="100%">
+                    <div style="box-sizing:border-box;font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: #222222; background-color: #ffffff; ">
+                        <p style="margin:0px;box-sizing:border-box;font-size:13px;">
+                            Dear <t t-out="object.name" style="box-sizing:border-box;" data-oe-t-inline="true" contenteditable="false" oe-keep-contenteditable=""></t>,
+                        </p>
+                        <p style="margin:0px;box-sizing:border-box;font-size:13px;">
+                            <br style="box-sizing:border-box;"/>
+                            Thank you for choosing ESET for your security needs. To enhance the security of your account and ensure the protection of your activation code, <br/>we require a one-time verification step.<br/>
+                            <br/>Please use the following OTP to verify your identity:
+                            <br/>
+                        </p>
+                        <p style="margin:0px;box-sizing:border-box;font-size:13px;">
+                        </p>
+                        <h1 style="margin:0px 0 6px 0;font-size:31.2px;line-height:1.2;box-sizing:border-box;font-weight:bolder; color:FF0000 ">
+                            <t t-out="object.vcode" style="box-sizing:border-box;" data-oe-t-inline="true" contenteditable="false" oe-keep-contenteditable=""></t>
+                        </h1>
+                        <br style="box-sizing:border-box;"/>
+                            Note: Please note that this code will remain valid until you refresh the page.
+                        <br style="box-sizing:border-box;"/>
+                            If you didn't initiate this request or need any assistance, please contact our support team.
+                        <p style="margin:0px 0 12px 0;box-sizing:border-box;">
+                            <!-- <br/>Visit HelpDesk: <a href="https://cybersecurity.com.np/helpdesk" style="text-decoration:none;box-sizing:border-box;background-color:transparent;color:#008f8c;">https://cybersecurity.com.np/helpdesk</a><br/> -->
+                        </p>
+                        <p style="margin:0px;box-sizing:border-box;font-size:13px;">
+                            Thank you for trusting ESET for your online security.<br/>
+                        </p>
+                        <p style="margin:0px;box-sizing:border-box;font-size:13px;">
+                            <br style="box-sizing:border-box;"/>
+                        </p>
+                        <p style="margin:0px;box-sizing:border-box;font-size:13px;">
+                            Best Regards,
+                            <br style="box-sizing:border-box;"/>
+                            <span style="font-weight: bolder;">ESET Support,</span>
+                        </p>
+                        <!-- <p style="margin:0px;box-sizing:border-box;font-size:13px;">Purple eSoft Solution Pvt. Ltd.<br/>
+                            <font color="#008f8c" class="text-black" style="box-sizing:border-box;color:#000000;">
+                                <span style="text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; font-weight: normal;">Website</span>
+                            </font>
+                            <font color="#008f8c" style="color: #ff0000;">
+                                <span style="text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; font-weight: normal;">:</span>
+                            </font>
+                            <a href="http://cybersecurity.com.np/" style="text-decoration:none;box-sizing:border-box;background-color:transparent;color:#008f8c;"> cybersecurity.com.np</a>
+                            <br style="box-sizing:border-box;"/>
+                            <br style="box-sizing:border-box;"/>
+                        </p> -->
+                    </div>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

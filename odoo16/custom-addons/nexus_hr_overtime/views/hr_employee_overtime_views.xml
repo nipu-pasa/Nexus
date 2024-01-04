@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+
+		<record model="ir.ui.view"
+			id="hr_employee_overtime_search_view">
+			<field name="name">Employee Overtime Search View</field>
+			<field name="model">hr.employee.overtime</field>
+			<field name="arch" type="xml">
+				<search string="Employee Entry Search">
+					<!-- search by field direct -->
+					<field name="employee_id" />
+					<!-- group by -->
+					<group expand="1" string="Group By">
+						<filter string="Employee" name="employee_id"
+							context="{'group_by':'employee_id'}" />
+						<filter string="State" name="state"
+							context="{'group_by':'state'}" />
+						<filter string="Date" name="date"
+							context="{'group_by':'date'}" />
+					</group>
+				</search>
+			</field>
+		</record>
+
+		<record id="aspl_hr_employee_overtime_from_view"
+			model="ir.ui.view">
+			<field name="name">Employee Overtime</field>
+			<field name="model">hr.employee.overtime</field>
+			<field name="arch" type="xml">
+				<form>
+					<header>
+						<button name="emp_overtime_submit" string="Submit" class="oe_highlight"
+							type="object" 
+							attrs="{'invisible': [('state','!=','draft')]}"
+							 />
+							<button name="emp_overtime_under_approval" string="Under Approval" class="oe_highlight"
+							type="object" 
+							attrs="{'invisible': [('state','!=','confirm')]}"
+							 /> 
+							<button name="emp_overtime_under_approve" string="Approve" class="oe_highlight"
+							type="object" 
+							attrs="{'invisible': [('state','!=','under_approval')]}"
+							 />
+							<button name="emp_overtime_make_paid" string="Paid" class="oe_highlight"
+							type="object" 
+							attrs="{'invisible': [('state','!=','approved')]}"
+							 />   
+							 <button name="reset_to_draft" string="Reset to Draft" class="oe_highlight"
+							type="object" 
+							attrs="{'invisible': [('state','!=','cancelled')]}"
+							 />				 
+						<button name="emp_overtime_cancel" string="Cancel"
+							type="object" states="draft"
+							attrs="{'invisible': [('state','not in',('under_approval', 'approved'))]}"
+							groups="hr.group_hr_manager" />
+						<field name="state" widget="statusbar" nolabel="1"
+							clickable="0" />
+					</header>
+					<sheet>
+						<div class="oe_title">
+							<h1>
+								<field name="name" readonly="1" />
+							</h1>
+						</div>
+						<group col="4">
+							<field name="employee_id"  required="1" />
+							<field name="date" readonly="1" />
+							<field name="total_hour" widget="float_time"/>
+						</group>
+						
+					<notebook>
+                        <page string="Overtime Line">
+                            <field name="ot_line_ids">
+                                <tree string="OT Lines" editable="bottom">
+                                    <field name="date"/>
+                                    <field name="description"/>
+                                    <field name="estimated_hr" widget="float_time"/>
+									<field name="ot_type"/>
+                                </tree>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right" colspan="2" >
+                                <field name="weekend_hour" widget="float_time"/>
+                                <field name="normal_hour" widget="float_time"/>
+                                <field name="total_hour" widget="float_time" class="oe_subtotal_footer_separator"/>
+                            </group>
+                            <div class="oe_clear"/>
+                        </page>
+                    </notebook>
+					</sheet>
+					<div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+					<field name="activity_ids" widget="mail_activity"/>
+                </div>
+				</form>
+			</field>
+		</record>
+
+		<record id="aspl_hr_employee_overtime_tree_view"
+			model="ir.ui.view">
+			<field name="name">Employee Overtime</field>
+			<field name="model">hr.employee.overtime</field>
+			<field name="arch" type="xml">
+				<tree string="Employee Overtime">
+					<field name="employee_id" />
+					<field name="date" />
+					<field name="total_hour" widget="float_time"/>
+					<field name="state" />
+				</tree>
+			</field>
+		</record>
+
+		<record id="nexus_hr_department_overtime_inherit_from_view" model="ir.ui.view">
+			<field name="name">HR Department Overtime</field>
+			<field name="model">hr.department</field>
+			<field name="inherit_id" ref="hr.view_department_form"/>
+			<field name="arch" type="xml">
+				<field name="name" position="after">
+					<field name="responsible_hr_overtime" widget="many2many_tags"/>
+				</field>
+			</field>
+		</record>
+
+		<record id="action_aspl_hr_employee_overtime"
+			model="ir.actions.act_window">
+			<field name="name">Overtime</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">hr.employee.overtime</field>
+			
+			<field name="view_mode">tree,form</field>
+		</record>
+
+		<menuitem id="menu_employee_overtime" name="Overtime"
+			action="nexus_hr_overtime.action_aspl_hr_employee_overtime"
+			parent="hr.menu_hr_root" sequence="3" />
+	</data>
+</odoo>

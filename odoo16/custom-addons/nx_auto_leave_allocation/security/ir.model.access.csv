@@ -1,0 +1,3 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_leave_allocation_custom,leave_allocation_custom,model_leave_allocation_custom,hr.group_hr_user,1,1,1,1
+access_custom_date,custom_date,model_custom_date,hr.group_hr_user,1,1,1,1

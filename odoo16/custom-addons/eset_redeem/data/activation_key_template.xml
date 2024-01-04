@@ -1,0 +1,94 @@
+<odoo>
+  <data noupdate="0">
+    <template id="eset_redeem_activation_key_template_view" name="Activation Key">
+      <t t-call="website.layout">
+        <div id="wrap">
+          <div class="oe_structure" />
+          <section class="s_title o_colored_level s_parallax_no_overflow_hidden pt32 pb40" data-vcss="001" data-snippet="s_title" data-scroll-background-ratio="0" data-name="Title" style="background-color: rgba(0, 143, 120, 0.1) !important;">
+            <div class="container">
+              <h3 style="text-align: center;">
+                <b>View your <br />
+                ESET Activation Code </b>
+              </h3>
+            </div>
+          </section>
+          <section class="s_text_block text-center" data-name="Text block">
+            <div class="container pt32 pb32">
+              <div class="revealCard text-center shadow">
+                <h5>
+                  <b>Your ESET Activation Code is:</b>
+                </h5>
+                <div class="activationKeyRevealed text-center" style="font-weight: bold;">
+                  <input type="text" t-att-value="key" name="key" readonly="True" class="w-100" id="finalActivationKey" />
+                </div>
+                <!-- Activation Key Copy Button -->
+                <button id="copyButton" class="btn btn-primary fa fa-link">&amp;nbsp;Click to Copy</button>
+                <!--Activation Key Copy Script -->
+                <script>
+                          const copyButton = document.getElementById('copyButton');
+                          const finalActivationKey = document.getElementById('finalActivationKey');
+                          copyButton.addEventListener('click', () => {
+                            finalActivationKey.select();
+                            document.execCommand('copy');
+                            window.getSelection().removeAllRanges();
+                            // Change button text temporarily to show copied
+                            copyButton.textContent = ' Copied!';
+                            setTimeout(() => {
+                              copyButton.textContent = ' Click to Copy';
+                            }, 1500);
+                          });
+                </script>
+              </div>
+            </div>
+          </section>
+          <div class=" container">
+            <div class="row">
+              <div class="col-lg-2" />
+              <div class="col-12 col-lg-8">
+                <div class="activationMsg mb-15 text-center">
+                  <h5 class="text-center" style="">
+                    <b class="padding-bottom:15px;">Please Copy/Save your Activation Code Securely.</b>
+                  </h5>
+                  <br />
+                  <p>For security reasons, the Activation Code will disappear in <font style="font-weight: bold;color:#AF0505;">
+                    <span id="countdown">20</span> seconds.
+                  </font>
+                </p>
+                <p class="pt10">Don't worry, You can view your Activation Code again, by verifying OTP. </p>
+              </div>
+            </div>
+            <div class="col-lg-2" />
+          </div>
+        </div>
+        <div class="oe_structure" />
+      </div>
+      <style type="text/css">
+                  .activationKeyRevealed {
+                    font-size: 24px;
+                    font-weight: 900;
+                    text-align: center;
+                    padding: 15px 0;
+                  }
+            
+                  .activationKeyRevealed input {
+                    border: none;
+                    color: #4CBFA6;
+                    text-align: center;
+                  }
+            
+                  .revealCard {
+                    padding: 25px 0;
+                  }
+            
+                  .activationMsg {
+                    padding: 30px 20px;
+                  }
+            
+                  .activationMsg p {
+                    font-size: 20px;
+                  }
+      </style>
+    </t>
+  </template>
+</data>
+</odoo>

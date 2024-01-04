@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="customize_invoice_filter" model="ir.ui.view">
+        <field name="name">Invoice Filter Customize</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='line_ids']" position="after">
+                <field name="student_id" string="Std_ID" />
+            </xpath>
+            <xpath expr="//field[@name='student_id']" position="after">
+                <field name="classname" />
+            </xpath>
+            <!-- <xpath expr="//field[@name='classname']" position="after">
+                <field name="semester" />
+            </xpath> -->
+        </field>
+
+    </record>
+
+</odoo>

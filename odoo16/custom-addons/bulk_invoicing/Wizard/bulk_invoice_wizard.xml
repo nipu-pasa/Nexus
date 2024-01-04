@@ -1,0 +1,85 @@
+<odoo>
+    <record id="bulk_invoice_form_view" model="ir.ui.view">
+        <field name="name">bulk.invoice.form.view</field>
+        <field name="model">bulk.invoice</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="id" invisible="1"/>
+                        <field name="company_id" invisible="1"/>
+
+                        <group id="header_left_group"> 
+                            <field name="partner_id" widget="many2many_tags" options='{"always_reload": true, "no_quick_create": true}' domain="[('category_id.name', 'in', ['student','Student'])]">
+                            </field>
+                            <field name="billing_period"/>
+                        </group>
+
+                    <group id="header_right_group">
+                        <field name="invoice_date" options="{'datepicker': {'warn_future': true}}"/>
+                        <label for="journal_id"/>
+                        <div name="journal_div" class="d-flex">
+                        <field name="journal_id" options="{'no_create': True}" default=""/>
+                        <span class="oe_inline o_form_label mx-3 oe_read_only" groups="base.group_multi_currency"> in </span>
+                        <!-- Bigger margin on the left because in edit mode the external link   covers the text -->
+                        <span class="oe_inline o_form_label mr-3 ml-5 oe_edit_only" groups="base.group_multi_currency"> in </span>
+                        <field name="currency_id" groups="base.group_multi_currency"/>
+                        </div>
+                        
+                    </group>
+
+                    <group>
+                        <field name="filter_option"/>
+                        <field name="course_id" attrs="{'invisible': [('filter_option', '!=', 'course_id')]}"/>
+                        <field name="level" attrs="{'invisible': [('filter_option', '!=', 'level')]}"/>
+                        <field name="intake" attrs="{'invisible': [('filter_option', '!=', 'intake')]}"/>
+
+                    </group>
+
+
+                    </group>
+
+                        <notebook>
+                            <page id="product_tab" string="Invoice Lines" >
+                                <field name="product_line_ids" widget="section_and_note_one2many" mode="tree,kanban" >
+                                    <tree editable="bottom" string="Invoice Items">
+                                        <field name="product_id" optional="show"/>
+                                        <field name="name" widget="section_and_note_text"/>
+                                        <field name="account_id" groups="account.group_account_readonly" options="{'no_create': True}" domain="[('deprecated', '=', False), ('account_type', 'not in', ('asset_receivable', 'liability_payable')), ('company_id', '=', parent.company_id), ('is_off_balance', '=', False)]"/>
+                                        <field name="quantity"/>
+                                        <field name="product_uom_category_id" invisible="1"/>
+                                        <field name="product_uom_id" string="UoM" groups="uom.group_uom" optional="show"/>
+                                        <field name="price_unit" string="Price"/>
+                                        <field name="discount" string="Disc.%" optional="hide"/>
+                                    </tree>
+                                </field>
+                                <!-- <group col="12" class="oe_invoice_lines_tab">
+                                    <group colspan="8"> -->
+                                        <field name="narration" placeholder="Terms and Conditions" class="oe_inline" nolabel="1"/>
+                                    <!-- </group>
+                                </group> -->
+                            </page>
+                        </notebook>
+                </sheet>
+            <footer>
+                <button string="Create Invoice" name="action_create_invoice" type="object" class="btn-primary"/>
+            </footer>
+        </form>
+    </field>
+</record>
+
+
+    <record id="bulk_invoice_update_action" model="ir.actions.act_window">
+        <field name="name">Bulk Invoicing</field>
+        <field name="res_model">bulk.invoice</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_bulk_invoice_update" name="Bulk Invoicing"
+              parent="account.menu_finance_receivables"
+              action="bulk_invoice_update_action" sequence="5"
+              groups="base.group_user" />
+
+</odoo>

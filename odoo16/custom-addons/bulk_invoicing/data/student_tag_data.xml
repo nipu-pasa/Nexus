@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="contact_tag" model="res.partner.category">
+        <field name="name">Student</field>
+    </record>
+    <record id="student_tag" model="res.partner.category">
+        <field name="name">student</field>
+    </record>
+    <record id="student_id_sequence" model="ir.sequence">
+        <field name="name">Student Code</field>
+        <field name="code">res.partner</field>
+        <field name="prefix">ICK</field>
+        <field name="padding">4</field>
+    </record>
+</odoo> 

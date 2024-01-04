@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_partner_detailed_pdf_report" model="ir.actions.report">
+        <field name="name">Partner Detail PDF Report</field>
+        <field name="model">partner.detailed.reporting</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">partner_detail_report.partner_detail_template</field>
+        <field name="report_file">partner_detail_report.partner_detail_template</field>
+    </record> 
+</odoo>

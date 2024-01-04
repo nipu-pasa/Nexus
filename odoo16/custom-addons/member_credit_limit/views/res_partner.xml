@@ -1,0 +1,29 @@
+<odoo>
+    <record id="res_partner_credit_limit_inherit" model="ir.ui.view">
+        <field name="name">res.partner.credit.limit.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet/notebook/page[3]" position='after'>
+                <page string="Credit Limit Details" name="credit_limit">
+                    <group name="container_row_credit">
+                        <group string="Credit Limit" colspan="2">
+                            <field name="credit_check"/>
+                            <field name="credit_amount_limit" attrs="{'invisible': [('credit_check', '=', False)]}"/>
+                            <field name="added_credit_limit" attrs="{'invisible': [('credit_check', '=', False)]}" groups="member_credit_limit.group_added_credit_limit"/>
+                            <field name="net_credit_limit" attrs="{'invisible': [('credit_check', '=', False)]}"/>
+                            <field name="due_amount" attrs="{'invisible': [('credit_check', '=', False)]}"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//div[@class='alert alert-warning oe_edit_only']" position="before">
+                <header>
+                    <button string="Reset Credit Limit" name="action_reset_credit_limit" type="object"  
+                        groups="member_credit_limit.group_reset_credit_limit" class="oe_highlight" 
+                        attrs="{'invisible': [('parent_id', '!=', False)]}"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+</odoo>

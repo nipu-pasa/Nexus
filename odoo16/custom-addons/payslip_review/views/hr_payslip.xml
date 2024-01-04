@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_payslip_form_inherit" model="ir.ui.view">
+            <field name="name">hr.payslip.form.inherit</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll_community.view_hr_payslip_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_payslip_done']" position="before">
+                    <button string="Calculate" name="action_calc_sal_tax" states="draft" type="object" class="oe_highlight"/>
+                </xpath>
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <field name="is_locked" invisible="1"/>
+                    <button name="action_lock" class="oe_stat_button" icon="fa-unlock" style="width: 50px !important;text-align:center" type="object" attrs="{'invisible': [('is_locked', '=', True)]}"/>
+                    <button name="action_unlock" class="oe_stat_button" icon="fa-lock" style="width: 50px !important;text-align:center" type="object" attrs="{'invisible': [('is_locked', '=', False)]}"/>
+                </xpath>
+                <xpath expr="//field[@name='number']" position="after">
+                    <field name="month"/>
+                    <field name="tax_hr_lines_ids"/>
+                    <field name="pb_type"/>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="view_payslip_form_run_inherit" model="ir.ui.view">
+            <field name="name">hr.payslip.run.form.inherit</field>
+            <field name="model">hr.payslip.run</field>
+            <field name="inherit_id" ref="hr_payroll_community.hr_payslip_run_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='credit_note']" position="after">
+                    <field name="month"/>
+                    <field name="pb_type"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_salary_rule_inherit_var" model="ir.ui.view">
+            <field name="name">hr.salary.rule.form.inherit</field>
+            <field name="model">hr.salary.rule</field>
+            <field name="inherit_id" ref="hr_payroll_community.hr_salary_rule_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='appears_on_payslip']" position="after">
+                    <field name="sal_rule_type" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="action_hr_payroll_review" model="ir.actions.client">
+            <field name="name">Payroll Review</field>
+            <field name="tag">payroll.review</field>
+        </record>
+
+        <menuitem id="hr_payslip_review" name="Payslip Review" action="action_hr_payroll_review" sequence="11"/>
+
+    </data>
+</odoo>

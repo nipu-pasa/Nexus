@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="partner_bal_with_currency_form_inherit" model="ir.ui.view">
+        <field name="name">partner.bal.with.currency.form.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_subscription.sale_subscription_primary_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']"  position="after">
+                <label for="balance_cust" string="Member Balance"/>
+                <div>
+                    <!-- <field name="curr_symbol" style="width: 1rem;"/> -->
+                    $ 
+                    <field name="balance_cust" class="oe_inline" widget='monetary' options="{'currency_field': 'company_currency_id_cust'}"/>
+                </div>
+                <label for="npr_rate" string="Exchange Rate"/>
+                <div>
+                    NPR (1$ = <field name="npr_rate" style="width: 3.5rem;"/>) = 
+                    <field name="npr_curr" widget='monetary' class="oe_inline"/>
+                </div>
+                <label for="npr_rate" string=""/>
+                <div>
+                    ANP (1$ = <field name="anp_rate" style="width: 3.5rem;"/>) = 
+                    <field name="anp_curr" widget='monetary' class="oe_inline"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,15 @@
+<odoo>
+    <data>
+        <record id="hr_employee_operation_manager" model="ir.ui.view">
+            <field name="name">hr_employee_operation_manager</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='parent_id']" position="after">
+                    <field name="alternate_manager_ids" widget="many2many_tags"/>
+                    <field name="op_manager_id"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

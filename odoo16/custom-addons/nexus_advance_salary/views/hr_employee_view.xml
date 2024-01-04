@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="aspl_hr_employee_inherit_from_view" model="ir.ui.view">
+            <field name="name">HR Employee</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form/sheet//div" position="inside">
+                    <button name="salary_request" string="Advance Salary Request" type="object" 
+                                    class="oe_stat_button" icon="fa-rupee" context="{'emp_form': True}">
+                    </button>
+                </xpath>
+            </field>
+        </record>
+         <record id="hr_department_salary_responsible_inherit_from_view" model="ir.ui.view">
+            <field name="name">HR Department Salary Responsible</field>
+            <field name="model">hr.department</field>
+            <field name="inherit_id" ref="hr.view_department_form"/>
+            <field name="arch" type="xml">             
+                <field name="name" position="after">
+                    <field name="responsible_salary_adv_app" domain="[('share','=',False)]" widget="many2many_tags"/>
+                    <field name="responsible_salary_adv" domain="[('share','=',False)]"/>
+                    <field name="advance_salary_limit"/>
+                    <field name="req_count" groups="hr.group_hr_manager"/>
+
+               </field>
+            </field>
+        </record>
+    </data>
+</odoo>

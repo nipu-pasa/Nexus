@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id ="employee_customize" model="ir.ui.view">
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="name">employee.view.form</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[@name='personal_information']/group" position="inside">
+                <group string="Horoscope and Blood Group">
+                    <field name="horoscope"/>
+                    <field name="bloodgroup"/>
+                </group>
+            </xpath>
+            <xpath expr="//notebook/page[@name='personal_information']/group" position="inside">
+                <group string="Social Media Handle">
+                    <field name="linkedin_profile"/>
+                    <field name="facebook_profile"/>
+                    <field name="insta_profile"/>
+                    <field name="tt_profile"/>
+                </group>
+                
+            </xpath>
+            <xpath expr="//notebook/page[@name='personal_information']" position="inside">
+                <group string="DEPENDENCE DETAILS">
+                
+                        <field name="family"/>
+
+
+                </group>
+                
+            </xpath>
+
+        </field>
+
+    </record>
+</odoo>

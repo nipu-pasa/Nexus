@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="end_day_mail_template" model="mail.template">
+            <field name="name">Evening Done Activities</field>
+            <field name="model_id" ref="crm_follow_up.model_crm_team_member" />
+            <field name="email_to">{{object.user_id.email}}</field>
+            <field name="auto_delete" eval="True" />
+            <field name="subject">To Do Details </field>
+            <field name="body_html" type="html">
+                <p>Dear Mr.<strong t-out="object.user_id.name"></strong></p>
+                <table width="100%" style="border: 1px solid black;">
+                    <thead>
+                        <tr style="border: 1px solid black;">
+                            <!-- <th>CPC No.</th> -->
+                            <th style="border: 1px solid black;">SN</th>
+                            <th style="border: 1px solid black;">Customer Name</th>
+                            <th style="border: 1px solid black;">Phone No</th>
+                            <th style="border: 1px solid black;">Product</th>
+                            <th style="border: 1px solid black;">Model</th>
+                            <th style="border: 1px solid black;">Date Deadline</th>
+                            <!-- <th style="border: 1px solid black;">Quantity</th> -->
+                            <th style="border: 1px solid black;">Comments</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="number" t-value="1" />
+                        <t
+                          t-foreach="object.crm_activities_ids.filtered(lambda r: r.stage == 'done' and r.date_deadline == datetime.date.today())"
+                          t-as="o">
+                          <tr>
+                            <td class="text-left"
+                            style="border: 1px solid black;">
+                              <t t-esc="number" />
+                            </td>
+                            <td style="border: 1px solid black;">
+                              <t t-esc="o.customer_name" />
+                            </td>
+                            <td style="border: 1px solid black;">
+                              <t t-esc="o.phone_no" />
+                            </td>
+                            <td style="border: 1px solid black;">
+                              <t t-esc="o.product" />
+                            </td>
+                            <td style="border: 1px solid black;">
+                              <t t-esc="o.model" />
+                            </td>
+                            <td style="border: 1px solid black;">
+                              <t t-esc="o.date_deadline" />
+                            </td>
+            
+                            <td style="border: 1px solid black;">
+                              <t t-esc="o.comments" />
+                            </td>
+                          </tr>
+                          <t t-set="number" t-value="number+1" />
+                        </t>
+                      </tbody>
+                </table>
+
+            </field>
+        </record>
+    </data>
+</odoo>
+
+       

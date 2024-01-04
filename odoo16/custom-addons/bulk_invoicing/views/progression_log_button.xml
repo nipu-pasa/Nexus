@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="student_form_customization" model="ir.ui.view">
+        <field name="name">progression_button</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_view_partner_invoices']" position="after">
+                <button class="oe_stat_button" icon="fa-star" type="action" name="bulk_invoicing.action_semester_log_2">
+                     <field widget="statinfo" name="partner_id_semester_log_count" string="Progression Log"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

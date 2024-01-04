@@ -1,0 +1,20 @@
+.pos-receipt .pos-receipt-custom-order-data {
+    text-align: left;
+    font-size: 75%;
+}
+
+.pos-receipt .pos-receipt-custom-title {
+    font-weight: bold;
+    font-size: 100%;
+    text-align: left;
+}
+
+.pos-receipt .pos-order-receipt-cancel {
+    color: red;
+}
+
+.pos-receipt .pos-receipt-custom-note {
+    text-align: left;
+    font-size: 65%;
+    margin-left: 50px;
+}

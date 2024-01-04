@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<templates id="pos_loyalty_odoo_template" inherit_id="point_of_sale.template" xml:space="preserve">
+		<!-- PartnerListScreen -->
+		<t t-extend="PartnerListScreenCustom" t-inherit="point_of_sale.PartnerListScreen" t-inherit-mode="extension" owl="1">
+			<xpath expr="//table//thead//tr//th[1]" position="before">
+				<th>Membership No.</th>
+			</xpath>
+		</t>
+		<!-- PartnerLine -->
+		<t t-extend="PartnerLineCustom" t-inherit="point_of_sale.PartnerLine" t-inherit-mode="extension" owl="1">
+			<xpath expr="//tr" position="attributes">
+				<attribute name="t-if">props.partner.active_member</attribute>
+			</xpath>
+			<xpath expr="//tr//td[1]" position="before">
+				<td class="text-center">
+					<center><t t-esc='(props.partner.member_number) or " "' /></center>
+				</td>
+			</xpath>
+		</t>
+	</templates>

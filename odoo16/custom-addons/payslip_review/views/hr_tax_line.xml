@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record id='view_payroll_tax_form' model='ir.ui.view'>
+            <field name="name">hr.tax.info.form</field>
+            <field name="model">hr.tax.info</field>
+            <field name="arch" type="xml">
+                <form string="Salary Tax Costs">
+                    <header>
+                        <button colspan="2" name="compute_tax_sheets" string="Load Data" states="draft" type="object" class="oe_right btn-primary" />
+                        <button colspan="2" name="update_amount" string="Update Data" states="draft" type="object" class="oe_right btn-primary" />
+                        <field name="state" widget="statusbar" statusbar_visible="draft,running,done"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1>
+                                <field name="name" placeholder="Tax Ref no."/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="contract_id"/>
+                                <field name="employee_id" />
+                            </group>
+                            <group>
+                                <field name="currency_id"/>
+                            </group>
+                        </group>
+
+                        <separator string="Tax Lines"/>
+                        <p class="oe_grey">
+                           Tax is computed based on employees earning, Gender and Maritial Status.
+                        </p>
+                        <field name="tax_hr_id">
+                            <tree string="Tax Lines" default_order="year asc" editable="bottom">
+                                <field name="year" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                                <field name="month" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                                <field name="currency_id" invisible="1" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                                <field name="state"/>
+                                <field name="th_sal" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                                <field name="act_sal" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                                <field name="sal_before_tax" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                                <field name="act_pf_gra_amt" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                                <field name="act_ins" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                                <field name="cur_ssf" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                                <field name="cur_cit" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                                <field name="cur_ssfr" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                                <field name="grade" attrs="{'readonly': [('state', '=', 'confirmed')]}"/>
+                            </tree>
+                        </field>
+                        <group class="oe_subtotal_footer oe_right">
+                            <field name="total_earn" widget="monetary"/>
+                            <field name="total_earn_real" widget="monetary"/>
+                            <field name="total_ssf" widget="monetary"/>
+                            <field name="total_cit" widget="monetary"/>
+                            <field name="total_ssf_cit_ded" widget="monetary"/>
+                            <field name="total_lip" widget="monetary"/>
+                            <field name="total_ded" widget="monetary"/>
+                            <field name="var_inc" widget="monetary"/>
+                            <field name="cur_var_amt" widget="monetary"/>
+                            <field name="net_tax_sal" widget="monetary"/>
+                        </group>
+
+                        <div class="oe_clear"/>
+                        <separator string="Tax Adjustment Calculations"/>
+                        <field name="tax_adjust_id">
+                            <tree string="Tax Adjustment" editable="bottom" create="0">
+                                <field name="year"/>
+                                <field name="month" />
+                                <field name="on_pr" />
+                                <field name="tn_pr" />
+                                <field name="tw_pr" />
+                                <field name="th_pr" />
+                                <field name="thx_pr" />
+                                <field name="thn_pr" />
+                                <field name="total_tds" widget="monetary"/>
+                                <field name="total_tax_liab" widget="monetary"/>
+                                <field name="sst_this_month"/>
+                                <field name="tds_this_month"/>
+                                <field name="liab_this_month"/>
+                                <field name="net_liab"/>
+                                <field name="sal_type"/>
+                            </tree>
+                        </field>
+                        <group class="oe_subtotal_footer oe_right">
+                            <field name="tm_sst" widget="monetary"/>
+                            <field name="tm_tds" widget="monetary"/>
+                            <field name="tot_sst" widget="monetary"/>
+                            <field name="tot_tds" widget="monetary"/>
+                            <field name="net_tax_pay" widget="monetary"/>
+                        </group>
+                        <div class="oe_clear"/>
+
+                        <separator string="TDS Adjustment"/>
+                        <field name="tds_adjust_id">
+                            <tree string="Tds Adjustments" editable="bottom" create="0">
+                                <field name="year"/>
+                                <field name="month"/>
+                                <field name="tds_adj"/>
+                            </tree>
+                        </field>
+                        <div class="oe_clear"/>
+
+                        <separator string="Tax Paid History"/>
+                        <field name="tax_history_id">
+
+                            <tree string="Tax Paid History" editable="bottom" create="0">
+                                <field name="year"/>
+                                <field name="month" />
+                                <field name="on_pr" />
+                                <field name="tn_pr" />
+                                <field name="tw_pr" />
+                                <field name="th_pr" />
+                                <field name="thx_pr" />
+                                <field name="thn_pr" />
+                                <field name="total_tds" widget="monetary"/>
+                                <field name="total_tax_liab" widget="monetary"/>
+                                <field name="net_liab"/>
+                                <field name="tds_adj"/>
+                                <field name="liab_this_month"/>
+                                <field name="net_liab_this_month"/>
+                            </tree>
+                        </field>
+                        <group class="oe_subtotal_footer oe_right">
+                            <field name="total_tax_paid" widget="monetary"/>
+                            <field name="tot_net_liab" widget="monetary"/>
+                            <field name="rem_pay" widget="monetary"/>
+                            <field name="rem_next_month" widget="monetary"/>
+                            <field name="month_rem" widget="monetary"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id='view_hr_tax_tree' model='ir.ui.view'>
+            <field name="name">hr.tax.info.tree</field>
+            <field name="model">hr.tax.info</field>
+            <field name="arch" type="xml">
+                <tree string="Salary Tax Book">
+                    <field name="name"/>
+                    <field name="employee_id"/>
+                    <field name="contract_id"/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id='action_hr_tax_info' model='ir.actions.act_window'>
+            <field name="name">Salary Tax Book</field>
+            <field name="res_model">hr.tax.info</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a new Salary Tax Book
+                </p>
+            </field>
+        </record>
+
+        <menuitem action="action_hr_tax_info" name="Salary Tax" id="menu_hr_tax_info" sequence="115"/>
+
+    </data>
+</odoo>

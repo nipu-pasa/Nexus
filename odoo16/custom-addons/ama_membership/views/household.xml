@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- *************************[Household PET Details]*************************** -->
+        <record id="household_pet_view_tree" model="ir.ui.view">
+            <field name="name">household.pet.tree.view</field>
+            <field name="model">household.pet</field>
+            <field name="arch" type="xml">
+                <tree js_class="account_tree" string="House Hold Pet">
+                    <field name="name"/>
+                    <field name="vaccine_expiry_date"/>
+                    <field name="parent_id" string="Member"/>
+                </tree>
+            </field>
+        </record>
+        <record id="household_pet_view_form" model="ir.ui.view">
+            <field name="name">household.pet.form.view</field>
+            <field name="model">household.pet</field>
+            <field name="arch" type="xml">
+                <form string="House Hold Pet">
+                    <sheet>
+                        <group>
+                            <field name="name" required='1'/>
+                            <field name="vaccine_expiry_date"/>
+                            <field name="parent_id" string="Member" required='1' domain="[('parent_id','=', False)]"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record model="ir.actions.act_window" id="action_household_pet">
+            <field name="name">House Hold Pet</field>
+            <field name="res_model">household.pet</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="household_pet_view_tree"/>
+        </record>
+
+        <menuitem name="HouseHold" 
+            parent="membership.menu_association"
+            sequence="50"
+            id="menu_household_id"
+            groups="base.group_partner_manager"
+            />
+        <menuitem 
+            name="HouseHold PET Details" 
+            parent="membership.menu_report_membership"
+            sequence="1"
+            action="action_household_pet"
+            id="menu_household_pet"
+            groups="base.group_partner_manager"
+        />
+        <!-- *************************[Household Staff Details]*************************** -->
+        <record id="household_staff_view_tree" model="ir.ui.view">
+        <field name="name">household.staff.view.tree</field>
+        <field name="model">household.staff</field>
+        <field name="arch" type="xml">
+            <tree js_class="account_tree" string="House Hold Pet">
+                <field name="name" />
+                <field name="badge" />
+                <field name="position" />
+                <field name="email" />
+                <field name="phone" />
+                <field name="note"/>
+                <field name="fnsi" />
+                <field name="security_clearance_validity" />
+                <field name="id_expiry_date" />
+                <field name="status" />
+                <field name="members_name" invisible="1" />
+                <field name="account_number" invisible="1" />
+                <field name="first_name" invisible="1" />
+                <field name="last_name" invisible="1" />
+                <field name="full_name" invisible="1" />
+            </tree>
+        </field>
+    </record>
+    <record id="household_staff_view_form" model="ir.ui.view">
+        <field name="name">household.staff.form.view</field>
+        <field name="model">household.staff</field>
+        <field name="arch" type="xml">
+            <form string="House Hold Pet">
+                <sheet>
+                    <field name="image_1920" widget="image" string="Image" class="oe_avatar" />
+                    <group>
+                        <group>
+                            <field name="name" required='1'/>
+                            <field name="badge" />
+                            <field name="position" />
+                            <field name="email" />
+                            <field name="phone" />
+                            <field name="fnsi" />
+                            <field name="note"/>
+                        </group>
+                        <group>
+                            <field name="security_clearance_validity" />
+                            <field name="id_expiry_date" />
+                            <field name="status" />
+                            <field name="parent_id" string="Member" required='1' domain="[('parent_id','=', False)]"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_household_staff">
+        <field name="name">House Hold Staff</field>
+        <field name="res_model">household.staff</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="household_staff_view_tree"/>
+    </record>
+
+    <menuitem 
+        name="HouseHold Staff Details" 
+        parent="membership.menu_report_membership"
+        sequence="2"
+        action="action_household_staff"
+        id="menu_household_staff"
+        groups="base.group_partner_manager"
+    />      
+    </data>
+</odoo>

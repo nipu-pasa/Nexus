@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record model="ir.ui.view" id="view_country_calling_code_tree">
+        <field name="name">view.country.calling.code.tree</field>
+        <field name="model">country.calling.code</field>
+        <field name="arch" type="xml">
+            <tree string="Country Calling Code" >
+                <field name="country"/>
+                <field name="code"/>
+                <field name="phone_code"/>
+            </tree>
+        </field>
+    </record>
+     <record model="ir.ui.view" id="view_country_calling_code_form">
+        <field name="name">view.country.calling.code.form</field>
+        <field name="model">country.calling.code</field>
+        <field name="arch" type="xml">
+            <form string="Country Calling Code">
+                <sheet>
+                    <group>
+                        <field name="country"/>
+                        <field name="code"/>
+                        <field name="phone_code"/>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_country_calling_code">
+        <field name="name">Country Calling Code</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">country.calling.code</field>
+        <field name="binding_view_types">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_country_calling_code"
+        name="Country Calling Code"
+        action="action_country_calling_code"
+        parent="membership.menu_marketing_config_association"
+    />
+</odoo>

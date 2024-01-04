@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="label_field_account_move_inherit" model="ir.ui.view">
+        <field name="name">label.field.account.move.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='name']"  position="attributes">
+                <attribute name="string">Description</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='product_id']"  position="attributes">
+                <attribute name="domain">['|','|',('sale_ok', '=', True), ('purchase_ok', '=', True), '|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']"  position="after">
+                <field name="balance_cust"/>
+                <label for="npr_rate" string="Exchange Rate" attrs="{'invisible': [('move_type', 'not in', ('out_invoice', 'out_refund'))]}"/>
+                <div attrs="{'invisible': [('move_type', 'not in', ('out_invoice', 'out_refund'))]}">
+                    NPR (1$ = <field name="npr_rate" style="width: 3.5rem;"/>) = 
+                    <field name="npr_curr" widget='monetary' class="oe_inline"/>
+                </div>
+                <label for="npr_rate" string="" attrs="{'invisible': [('move_type', 'not in', ('out_invoice', 'out_refund'))]}"/>
+                <div attrs="{'invisible': [('move_type', 'not in', ('out_invoice', 'out_refund'))]}">
+                    ANP (1$ = <field name="anp_rate" style="width: 3.5rem;"/>) = 
+                    <field name="anp_curr" widget='monetary' class="oe_inline"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="field_account_payment_inherit" model="ir.ui.view">
+        <field name="name">field.account.payment.inherit</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref']"  position="after">
+                <field name="responsible_user_id" widget="many2one_avatar_user" required="1"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']"  position="after">
+                <label for="balance_cust" string="Member Balance"/>
+                <div>
+                    <!-- <field name="curr_symbol" style="width: 5rem;" class="oe_inline"/> -->
+                    $ 
+                    <field name="balance_cust" class="oe_inline" widget='monetary' options="{'currency_field': 'company_currency_id_cust'}"/>
+                </div>
+                <label for="npr_rate" string="Exchange Rate"/>
+                <div>
+                    NPR (1$ = <field name="npr_rate" style="width: 3.5rem;"/>) = 
+                    <field name="npr_curr" widget='monetary' class="oe_inline"/>
+                </div>
+                <label for="npr_rate" string=""/>
+                <div>
+                    ANP (1$ = <field name="anp_rate" style="width: 3.5rem;"/>) = 
+                    <field name="anp_curr" widget='monetary' class="oe_inline"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

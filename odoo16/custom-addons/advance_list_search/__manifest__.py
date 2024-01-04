@@ -1,0 +1,38 @@
+{
+    'name': 'Advanced List Search',
+    'version': '15.0.1.3.0',
+    'category': 'Tools',
+    'summary': 'Module for advanced list search',
+    'author': 'Opsway',
+    'website': 'https://opsway.com',
+    'depends': [
+        'base_setup',
+    ],
+    'data': [
+        'views/res_config_settings_views.xml',
+    ],
+    'images': ['static/description/banner.png'],
+    'assets': {
+        'web.assets_backend': [
+            'advance_list_search/static/src/scss/advanced_list_search.scss',
+            'advance_list_search/static/src/js/advanced_search_datetime_field.js',
+            'advance_list_search/static/src/js/advanced_search_numeric_field.js',
+            'advance_list_search/static/src/js/advanced_search_relation_field.js',
+            'advance_list_search/static/src/js/advanced_search_text_field.js',
+            'advance_list_search/static/src/js/advanced_search_selection_field.js',
+            'advance_list_search/static/src/js/advanvced_search_mixins.js',
+            'advance_list_search/static/src/js/filter_menu.js',
+            'advance_list_search/static/src/js/list_controller.js',
+            'advance_list_search/static/src/js/list_renderer.js',
+            'advance_list_search/static/src/js/list_view.js',
+            'advance_list_search/static/src/js/main.js',
+            'advance_list_search/static/src/js/search_model.js',
+            'advance_list_search/static/src/js/abstract_controller.js',
+            'advance_list_search/static/src/js/control_panel_model_extension.js',
+            'advance_list_search/static/src/xml/templates.xml',
+        ],
+    },
+    'application': True,
+    'installable': True,
+    'license': 'LGPL-3',
+}

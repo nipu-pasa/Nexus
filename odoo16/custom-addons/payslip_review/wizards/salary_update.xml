@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="wizard_salary_increase" model="ir.ui.view">
+        <field name="name">increase.salary.wizard.form</field>
+        <field name="model">increase.salary.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Increase Salary">
+                <group>
+                    <field name="add_sal"/>
+                    <field name="effective_date"/>
+                </group>
+                <footer>
+                    <button name="action_increase_salary" string="Confirm" type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="oe_link" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="open_increase_salary_wizard" model="ir.actions.act_window">
+        <field name="name">Increase Salary</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">increase.salary.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ===============Mass Salary Update================ -->
+
+    <record id="wizard_mass_salary_increase" model="ir.ui.view">
+        <field name="name">increase.mass.salary.wizard.form</field>
+        <field name="model">salary.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update Salary">
+                <label for="file_import" string="Import File"/>
+                <field name='file_import' style="margin-left:10px" class="oe_inline" filename='file_name'/>
+                <button class='btn btn-primary oe_inline' attrs="{'invisible': [('file_import', '=',False)]}" style="margin-left:10px" name='input_file' type='object' string='Import'/>
+                <field name="mass_salary_ids">
+                    <tree editable="bottom">
+                        <field name="contract_id"/>
+                        <field name="add_sal"/>
+                        <field name="effective_date"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_mass_increase_salary" string="Update" type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="oe_link" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="open_mass_increase_salary_wizard" model="ir.actions.act_window">
+        <field name="name">Update Salary</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">salary.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
+
+

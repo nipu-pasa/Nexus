@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record model="ir.ui.view" id="view_household_staff_position_tree">
+        <field name="name">view.household.staff.position.tree</field>
+        <field name="model">household.staff.position</field>
+        <field name="arch" type="xml">
+            <tree string="Household Staff Position" >
+                <field name="name" string="Position"/>
+            </tree>
+        </field>
+    </record>
+     <record model="ir.ui.view" id="view_household_staff_position_form">
+        <field name="name">view.household.staff.position.form</field>
+        <field name="model">household.staff.position</field>
+        <field name="arch" type="xml">
+            <form string="Household Staff Position">
+                <sheet>
+                    <group>
+                        <field name="name" string="Position"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_household_staff_position">
+        <field name="name">Household Staff Position</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">household.staff.position</field>
+        <field name="binding_view_types">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+     <menuitem id="menu_household_staff_position"
+        name="Household Staff Position"
+        action="action_household_staff_position"
+        parent="membership.menu_marketing_config_association"
+    />
+</odoo>

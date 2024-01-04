@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_member_search_inherit" model="ir.ui.view">
+            <field name="name">res.partner.search.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="membership.view_res_partner_member_filter"/>
+            <field name="arch" type="xml">
+                <!-- Search By Account Number -->
+                <xpath expr="//search/field[@name='category_id']" position="after">
+                    <field name ="member_number"/>
+                </xpath>
+                <xpath expr="//search/filter[@name='all_members']" position="after">
+                    <filter name="all_active" string="Archieve" domain="[('active', '=', False)]"/>
+                    <filter name="all_hold" string="Hold" domain="[('hold_members','=',True)]"/>
+                    <filter name="all_rejected" string="Rejected" domain="[('rejected_members','=',True)]"/>
+                    <filter name="all_closed" string="Closed" domain="[('closed_members','=',True)]"/>
+                    <filter name="all_open" string="Open" domain="[('open_members','=',True)]"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_subscription_search_inherit" model="ir.ui.view">
+            <field name="name">sale.subscription.search.view.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale_subscription.sale_subscription_view_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search/filter[@name='closed']" position="before">
+                    <filter name="open" string="Open" domain="[('stage_category','=','draft')]" help="Closed subscriptions"/>
+                    <filter name="active" string="Active" domain="[('stage_category','=','progress')]" help="Closed subscriptions"/>
+                    <filter name="hold" string="Hold" domain="[('stage_category','=','paused')]" help="Closed subscriptions"/>
+                    <filter name="rejected" string="Rejected" domain="[('stage_category','=','reject')]" help="Closed subscriptions"/>
+                </xpath>
+                <xpath expr="//search/field[@name='partner_id']" position="after">
+                    <field name ="member_number"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- <record id="view_partner_form_branch" model="ir.ui.view">
+            <field name="name">view_partner_form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='branch_id']" position="attributes">
+                    <attribute name = "default">""</attribute>
+                </xpath>
+            </field>
+        </record> -->
+    </data>
+</odoo>

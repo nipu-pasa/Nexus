@@ -1,0 +1,245 @@
+id,country_id,name
+nationality_afghanistan_id,Afghanistan,Afghan
+nationality_albania_id,Albania,Albanian
+nationality_algeria_id,Algeria,Algerian
+nationality_andorra_id,Andorra,Andorran
+nationality_angola_id,Angola,Angolan
+nationality_argentina_id,Argentina,Argentinian
+nationality_armenia_id,Armenia,Armenian
+nationality_australia_id,Australia,Australian
+nationality_austria_id,Austria,Austrian
+nationality_azerbaijan_id,Azerbaijan,Azerbaijani
+nationality_bahamas_id,Bahamas,Bahamian
+nationality_bahrain_id,Bahrain,Bahraini
+nationality_bangladesh_id,Bangladesh,Bangladeshi
+nationality_barbados_id,Barbados,Barbadian
+nationality_belarus_id,Belarus,Belarusian
+nationality_belgium_id,Belgium,Belgian
+nationality_belize_id,Belize,Belizean
+nationality_benin_id,Benin,Beninese
+nationality_bermuda_id,Bermuda,Bermudian
+nationality_bhutan_id,Bhutan,Bhutanese
+nationality_bolivia_id,Bolivia,Bolivian
+nationality_bosniaandherzegovina_id,Bosnia and Herzegovina,Bosnian
+nationality_botswana_id,Botswana,Botswanan
+nationality_brazil_id,Brazil,Brazilian
+nationality_bulgaria_id,Bulgaria,Bulgarian
+nationality_burkinafaso_id,Burkina Faso,Burkinese
+nationality_burundi_id,Burundi,Burundian
+nationality_cambodia_id,Cambodia,Cambodian
+nationality_cameroon_id,Cameroon,Cameroonian
+nationality_canada_id,Canada,Canadian
+nationality_capeverde_id,Cape Verde,Cape Verdean
+nationality_chad_id,Chad,Chadian
+nationality_chile_id,Chile,Chilean
+nationality_china_id,China,Chinese
+nationality_colombia_id,Colombia,Colombian
+nationality_congo_id,Congo,Congolese
+nationality_costarica_id,Costa Rica,Costa Rican
+nationality_croatia_id,Croatia,Croat
+nationality_cuba_id,Cuba,Cuban
+nationality_cyprus_id,Cyprus,Cypriot
+nationality_czechrepublic_id,Czech Republic,Czech
+nationality_denmark_id,Denmark,Danish
+nationality_djibouti_id,Djibouti,Djiboutian
+nationality_dominica_id,Dominica,Dominican
+nationality_ecuador_id,Ecuador,Ecuadorean
+nationality_egypt_id,Egypt,Egyptian
+nationality_elsalvador_id,El Salvador,Salvadorean
+nationality_eritrea_id,Eritrea,Eritrean
+nationality_estonia_id,Estonia,Estonian
+nationality_eswatini_id,Eswatini,Swazi
+nationality_ethiopia_id,Ethiopia,Ethiopian
+nationality_fiji_id,Fiji,Fijian
+nationality_finland_id,Finland,Finnish
+nationality_france_id,France,French
+nationality_frenchpolynesia_id,French Polynesia,Polynesian
+nationality_gabon_id,Gabon,Gabonese
+nationality_gambia_id,Gambia,Gambian
+nationality_georgia_id,Georgia,Georgian
+nationality_germany_id,Germany,German
+nationality_ghana_id,Ghana,Ghanaian
+nationality_greece_id,Greece,Greek
+nationality_grenada_id,Grenada,Grenadian
+nationality_guatemala_id,Guatemala,Guatemalan
+nationality_guinea_id,Guinea,Guinean
+nationality_guyana_id,Guyana,Guyanese
+nationality_haiti_id,Haiti,Haitian
+nationality_honduras_id,Honduras,Honduran
+nationality_hungary_id,Hungary,Hungarian
+nationality_iceland_id,Iceland,Icelandic
+nationality_india_id,India,Indian
+nationality_indonesia_id,Indonesia,Indonesian
+nationality_iran_id,Iran,Iranian
+nationality_iraq_id,Iraq,Iraqi
+nationality_ireland_id,Ireland,Ireland
+nationality_israel_id,Israel,Israeli
+nationality_italy_id,Italy,Italian
+nationality_jamaica_id,Jamaica,Jamaican
+nationality_japan_id,Japan,Japanese
+nationality_jordan_id,Jordan,Jordanian
+nationality_kazakhstan_id,Kazakhstan,Kazakh
+nationality_kenya_id,Kenya,Kenyan
+nationality_kuwait_id,Kuwait,Kuwaiti
+nationality_latvia_id,Latvia,Latvian
+nationality_lebanon_id,Lebanon,Lebanese
+nationality_liberia_id,Liberia,Liberian
+nationality_libya_id,Libya,Libyan
+nationality_lithuania_id,Lithuania,Lithuanian
+nationality_luxembourg_id,Luxembourg,LUXEMBOURG
+nationality_madagascar_id,Madagascar,Madagascan
+nationality_malawi_id,Malawi,Malawian
+nationality_malaysia_id,Malaysia,Malaysian
+nationality_maldives_id,Maldives,Maldivian
+nationality_mali_id,Mali,Malian
+nationality_malta_id,Malta,Maltese
+nationality_mauritania_id,Mauritania,Mauritanian
+nationality_mauritius_id,Mauritius,Mauritian
+nationality_mexico_id,Mexico,Mexican
+nationality_monaco_id,Monaco,Monacan
+nationality_mongolia_id,Mongolia,Mongolian
+nationality_montenegro_id,Montenegro,Montenegrin
+nationality_morocco_id,Morocco,Moroccan
+nationality_mozambique_id,Mozambique,Mozambican
+nationality_namibia_id,Namibia,Namibian
+nationality_nepal_id,Nepal,Nepalese
+nationality_netherlands_id,Netherlands,Dutch
+nationality_newzealand_id,New Zealand,New Zealand
+nationality_nicaragua_id,Nicaragua,Nicaraguan
+nationality_niger_id,Niger,Nigerien
+nationality_nigeria_id,Nigeria,Nigerian
+nationality_northkorea_id,North Korea,North Korean
+nationality_norway_id,Norway,Norwegian
+nationality_oman_id,Oman,Omani
+nationality_pakistan_id,Pakistan,Pakistani
+nationality_panama_id,Panama,Panamanian
+nationality_paraguay_id,Paraguay,Paraguayan
+nationality_peru_id,Peru,Peruvian
+nationality_philippines_id,Philippines,Philippine
+nationality_poland_id,Poland,Polish
+nationality_portugal_id,Portugal,Portuguese
+nationality_qatar_id,Qatar,Qatari
+nationality_romania_id,Romania,Romanian
+nationality_rwanda_id,Rwanda,Rwandan
+nationality_saudiarabia_id,Saudi Arabia,Saudi Arabian
+nationality_senegal_id,Senegal,Senegalese
+nationality_serbia_id,Serbia,Serb or Serbian
+nationality_sierraleone_id,Sierra Leone,Sierra Leonian
+nationality_singapore_id,Singapore,Singaporean
+nationality_slovakia_id,Slovakia,Slovak
+nationality_slovenia_id,Slovenia,Slovenian
+nationality_solomonislands_id,Solomon Islands,Slomoni
+nationality_somalia_id,Somalia,Somali
+nationality_southafrica_id,South Africa,South African
+nationality_southkorea_id,South Korea,South Korean
+nationality_spain_id,Spain,Spanish
+nationality_srilanka_id,Sri Lanka,Sri Lankan
+nationality_sudan_id,Sudan,Sudanese
+nationality_suriname_id,Suriname,Surinamese
+nationality_sweden_id,Sweden,Swedish
+nationality_switzerland_id,Switzerland,Swiss
+nationality_taiwan_id,Taiwan,Taiwanese
+nationality_tajikistan_id,Tajikistan,Tajik
+nationality_thailand_id,Thailand,Thai
+nationality_togo_id,Togo,Togolese
+nationality_trinidadandtobago_id,Trinidad and Tobago,Trinidadian
+nationality_tunisia_id,Tunisia,Tunisian
+nationality_turkey_id,Turkey,Turkish
+nationality_turkmenistan_id,Turkmenistan,Turkoman
+nationality_tuvalu_id,Tuvalu,Tuvaluan
+nationality_uganda_id,Uganda,Ugandan
+nationality_ukraine_id,Ukraine,Ukrainian
+nationality_unitedarabemirates_id,United Arab Emirates,Emirati
+nationality_unitedkingdom_id,United Kingdom,British
+nationality_unitedstates_id,United States,American
+nationality_uruguay_id,Uruguay,Uruguayan
+nationality_uzbekistan_id,Uzbekistan,Uzbek
+nationality_vanuatu_id,Vanuatu,Vanuatuan
+nationality_venezuela_id,Venezuela,Venezuelan
+nationality_vietnam_id,Vietnam,Vietnamese
+nationality_yemen_id,Yemen,Yemeni
+nationality_zambia_id,Zambia,Zambian
+nationality_anguilla_id,Anguilla,Anguillan
+nationality_antarctica_id,Antarctica,Antarctic
+nationality_antiguaandbarbuda_id,Antigua and Barbuda,Antiguan or Barbudan
+nationality_aruba_id,Aruba,Aruban
+"nationality_bonaire,sinteustatiusandsaba_id","Bonaire, Sint Eustatius and Saba",Bonaire
+nationality_bouvetisland_id,Bouvet Island,Bouvet Island
+nationality_britishindianoceanterritory_id,British Indian Ocean Territory,BIOT
+nationality_bruneidarussalam_id,Brunei Darussalam,Bruneian
+nationality_caymanislands_id,Cayman Islands,Caymanian
+nationality_centralafricanrepublic_id,Central African Republic,Central African
+nationality_christmasisland_id,Christmas Island,Christmas Island
+nationality_cocos(keeling)islands_id,Cocos (Keeling) Islands,Cocos Island
+nationality_comoros_id,Comoros,"Comoran, Comorian"
+nationality_cookislands_id,Cook Islands,Cook Island
+nationality_curaçao_id,Curaçao,Curaçaoan
+nationality_côted'ivoire_id,Côte d'Ivoire,Ivorian
+nationality_equatorialguinea_id,Equatorial Guinea,"Equatorial Guinean, Equatoguinean"
+nationality_falklandislands_id,Falkland Islands,Falkland Island
+nationality_faroeislands_id,Faroe Islands,Faroese
+nationality_frenchguiana_id,French Guiana,French Guianese
+nationality_frenchsouthernterritories_id,French Southern Territories,French Southern Territories
+nationality_gibraltar_id,Gibraltar,Gibraltar
+nationality_greenland_id,Greenland,Greenlandic
+nationality_guadeloupe_id,Guadeloupe,Guadeloupe
+nationality_guam_id,Guam,"Guamanian, Guambat"
+nationality_guinea-bissau_id,Guinea-Bissau,Bissau-Guinean
+nationality_heardislandandmcdonaldislands_id,Heard Island and McDonald Islands,Heard Island or McDonald Islands
+nationality_holysee(vaticancitystate)_id,Holy See (Vatican City State),Vatican
+nationality_hongkong_id,Hong Kong,"Hong Kong, Hong Kongese"
+nationality_isleofman_id,Isle of Man,Manx
+nationality_jersey_id,Jersey,Channel Island
+nationality_kiribati_id,Kiribati,I-Kiribati
+nationality_kosovo_id,Kosovo,Kosovar
+nationality_kyrgyzstan_id,Kyrgyzstan,"Kyrgyzstani, Kyrgyz, Kirgiz, Kirghiz"
+nationality_laos_id,Laos,"Lao, Laotian"
+nationality_lesotho_id,Lesotho,Basotho
+nationality_liechtenstein_id,Liechtenstein,Liechtenstein
+nationality_macau_id,Macau,"Macanese, Chinese"
+nationality_marshallislands_id,Marshall Islands,Marshallese
+nationality_martinique_id,Martinique,"Martiniquais, Martinican"
+nationality_mayotte_id,Mayotte,Mahoran
+nationality_micronesia_id,Micronesia,Micronesian
+nationality_moldova_id,Moldova,Moldovan
+nationality_montserrat_id,Montserrat,Montserratian
+nationality_myanmar_id,Myanmar,Burmese
+nationality_nauru_id,Nauru,Nauruan
+nationality_newcaledonia_id,New Caledonia,New Caledonian
+nationality_niue_id,Niue,Niuean
+nationality_norfolkisland_id,Norfolk Island,Norfolk Island
+nationality_northmacedonia_id,North Macedonia,Macedonian
+nationality_northernmarianaislands_id,Northern Mariana Islands,Northern Marianan
+nationality_palau_id,Palau,Palauan
+nationality_pitcairnislands_id,Pitcairn Islands,Pitcairn Island
+nationality_puertorico_id,Puerto Rico,Puerto Rican
+nationality_russianfederation_id,Russian Federation,Russian
+nationality_réunion_id,Réunion,"Réunionese, Réunionnais"
+nationality_saintbarthélémy_id,Saint Barthélémy,Barthélemois
+"nationality_sainthelena,ascensionandtristandacunha_id","Saint Helena, Ascension and Tristan da Cunha",Saint Helenian
+nationality_saintkittsandnevis_id,Saint Kitts and Nevis,Kittitian or Nevisian
+nationality_saintlucia_id,Saint Lucia,Saint Lucian
+nationality_saintmartin(frenchpart)_id,Saint Martin (French part),Saint-Martinoise
+nationality_saintpierreandmiquelon_id,Saint Pierre and Miquelon,Saint-Pierrais or Miquelonnais
+nationality_saintvincentandthegrenadines_id,Saint Vincent and the Grenadines,"Saint Vincentian, Vincentian"
+nationality_samoa_id,Samoa,Samoan
+nationality_sanmarino_id,San Marino,Sammarinese
+nationality_seychelles_id,Seychelles,Seychellois
+nationality_sintmaarten(dutchpart)_id,Sint Maarten (Dutch part),Sint Maarten
+nationality_southgeorgiaandthesouthsandwichislands_id,South Georgia and the South Sandwich Islands,South Georgia or South Sandwich Islands
+nationality_southsudan_id,South Sudan,South Sudanese
+nationality_stateofpalestine_id,State of Palestine,Palestinian
+nationality_svalbardandjanmayen_id,Svalbard and Jan Mayen,Svalbard
+nationality_syria_id,Syria,Syrian
+nationality_sãotoméandpríncipe_id,São Tomé and Príncipe,São Toméan
+nationality_tanzania_id,Tanzania,Tanzanian
+nationality_timor-leste_id,Timor-Leste,Timorese
+nationality_tokelau_id,Tokelau,Tokelauan
+nationality_tonga_id,Tonga,Tongan
+nationality_turksandcaicosislands_id,Turks and Caicos Islands,Turks and Caicos Island
+nationality_virginislands(british)_id,Virgin Islands (British),British Virgin Island
+nationality_virginislands(usa)_id,Virgin Islands (USA),U.S. Virgin Island
+nationality_wallisandfutuna_id,Wallis and Futuna,"Wallis and Futuna, Wallisian or Futunan"
+nationality_westernsahara_id,Western Sahara,"Sahrawi, Sahrawian, Sahraouian"
+nationality_zimbabwe_id,Zimbabwe,Zimbabwean
+nationality_ålandislands_id,Åland Islands,Åland Island

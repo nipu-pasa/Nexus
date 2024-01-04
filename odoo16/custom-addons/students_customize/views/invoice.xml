@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="customize_invoice" model="ir.ui.view">
+        <field name="name">Invoice Customize</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_partner_display_name'][1]" position="attributes">
+                <attribute name="string">Partner</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_partner_display_name'][2]" position="attributes">
+                <attribute name="string">Partner</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_partner_display_name'][2]" position="after">
+                <field name="student_id"/>
+            </xpath>
+            <xpath expr="//field[@name='student_id']" position="after">
+                <field name="londonmetid"/>
+            </xpath>
+            <xpath expr="//field[@name='londonmetid']" position="after">
+                <field name="collegeid"/>
+            </xpath>
+            <xpath expr="//field[@name='collegeid']" position="after">
+                <field name="gender"/>
+            </xpath>
+            <xpath expr="//field[@name='gender']" position="after">
+                <field name="birthdate"/>
+            </xpath>
+            <xpath expr="//field[@name='birthdate']" position="after">
+                <field name="admissiondate"/>
+            </xpath>
+            <xpath expr="//field[@name='admissiondate']" position="after">
+                <field name="academicyear"/>
+            </xpath>
+            <xpath expr="//field[@name='academicyear']" position="after">
+                <field name="classname"/>
+            </xpath>
+            <xpath expr="//field[@name='classname']" position="after">
+                <field name="level"/>
+            </xpath>
+            <!-- <xpath expr="//field[@name='level']" position="after">
+                <field name="semester"/>
+            </xpath> -->
+            <!-- <xpath expr="//field[@name='semester']" position="after">
+                <field name="intake_id"/>
+            </xpath> -->
+            
+
+
+        </field>
+    </record>
+</odoo>

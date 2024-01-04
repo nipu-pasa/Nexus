@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_hr_sandwich_rule" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.hr.sandwich.rule</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="10"/>
+        <field name="inherit_id" ref="hr.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@data-key='hr']/div[hasclass('o_settings_container')][2]/div[hasclass('o_setting_box')][2]" position="after">
+                <div class="col-12 col-lg-6 o_setting_box" id="sandwich_rule_day">
+                    <div class="o_setting_left_pane"/>
+                    <div class="o_setting_right_pane">
+                        <span class="o_form_label">Sandwich Rule For Day</span>
+                        <div class="text-muted">
+                            Sandwich Rule Day Count
+                        </div>
+                        <div class="content-group">
+                            <field name="sandwich_rule_day" class="o_light_label mt16"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

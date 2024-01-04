@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="start_day_auto_email" model="ir.cron">
+            <field name="name">Start Day Activity</field>
+            <field name="model_id" ref="model_crm_team_member"/>
+            <field name="state">code</field>    
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="nextcall" eval="(DateTime.now().replace(hour=9, minute=30, second=0)).strftime('%Y-%m-%d %H:%M:%S')" />
+            <!-- <field name="doall" eval="False"/> -->
+            <field name="code">model.start_day_send_email()</field>
+        </record>
+        <record id="end_day_auto_email" model="ir.cron">
+            <field name="name">End Day Activity</field>
+            <field name="model_id" ref="model_crm_team_member"/>
+            <field name="state">code</field>    
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="nextcall" eval="(DateTime.now().replace(hour=17, minute=30, second=0)).strftime('%Y-%m-%d %H:%M:%S')" />
+            <!-- <field name="doall" eval="False"/> -->
+            <field name="code">model.end_day_send_email()</field>
+        </record>
+
+    </data>
+   
+</odoo>

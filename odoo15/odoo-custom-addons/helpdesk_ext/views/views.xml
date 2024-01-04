@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="helpdesk_ticket_print_form">
+        <field name="name">helpdesk.ticket.print.form</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="is_job_card" />                       
+            </xpath>
+            <xpath expr="//div[@class='oe_title']" position='before'>
+              <h2>  <field name='seq_name' attrs="{'invisible': [('seq_name', '=', 'New')]}"/></h2>
+
+            </xpath>
+            <xpath expr="//field[@name='description']" position="replace">
+                <notebook>
+                  <page string="PRE SERVICE CHECKLIST" attrs="{'invisible': [('is_job_card', '=', False)]}">
+                    <div>
+                      <group> 
+                          <field name="motor" widget="radio" options="{'horizontal': true}"/>
+                          <field name="motor_drive" widget="radio" options="{'horizontal': true}"/>
+                          <field name="harness" widget="radio" options="{'horizontal': true}"/>
+                          <field name="peripherals" widget="radio" options="{'horizontal': true}"/>
+                          <field name="dashboard" widget="radio" options="{'horizontal': true}"/>
+                          <field name="steering" widget="radio" options="{'horizontal': true}"/>
+                          <field name="suspension" widget="radio" options="{'horizontal': true}"/>
+                          <field name="drive_train" widget="radio" options="{'horizontal': true}"/>
+                      </group>
+                  </div>
+                  
+                  </page>
+                  <!-- <field name="battey_remarks" class="battey_remarks" placeholder="Remarks....." attrs="{'invisible': ['|',('is_job_card', '=', False)]}"/> -->
+                 
+                            <page string="CUSTOMER OBSERVATION" attrs="{'invisible': [('is_job_card', '=', False)]}">
+                                <field name="cust_obs"/>
+                            </page>
+                            <page string="ENGINEER's OBSERVATION REPAIR INSTRUCTIONS" attrs="{'invisible': [('is_job_card', '=', False)]}">
+                              <field name="eng_obs"/>
+                            </page>
+                </notebook>
+            </xpath>
+        </field>
+        </record>
+    </data>
+   
+</odoo>

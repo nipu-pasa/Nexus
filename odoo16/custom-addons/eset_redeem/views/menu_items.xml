@@ -1,0 +1,9 @@
+<odoo>
+  <data>
+    <menuitem id="parent_menu_subscription" name="ESET-Subscriptions" web_icon="eset_redeem,static/images/gift-card.png"/>
+    <menuitem id="menu_eset_redeem" parent="eset_redeem.parent_menu_subscription" name="ESET-Subscriptions" action="subscription_details_view_action" sequence="15"/>
+    <menuitem id="menu_eset_config" name="Configurations" parent="eset_redeem.parent_menu_subscription" sequence="20"/>
+    <menuitem id="menu_master_licenses" parent="eset_redeem.menu_eset_config" name="ESET-Master Licenses" action="master_licenses_view_details" sequence="15"/>
+    <menuitem id="menu_activation_key_details" parent="eset_redeem.menu_eset_config" name="ESET-Activation Details" action="activation_key_view_details" sequence="20"/>
+  </data>
+</odoo>

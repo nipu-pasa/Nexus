@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="fiscalyear" model="member.number.configuration">
+            <field name="start_number">1</field>
+            <field name="next_number">1</field>
+        </record>
+    </data>
+</odoo>

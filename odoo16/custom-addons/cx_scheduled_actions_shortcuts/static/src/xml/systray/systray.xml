@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+  <t t-name="cx_scheduled_act.CxScheduledActMenu" owl="1">
+    <Dropdown>
+      <t t-set-slot="toggler">
+        <i class="fa fa-plane" role="img" aria-label="Scheduled Actions"/>
+      </t>
+      <t>
+
+        <t t-if="!flag">
+          <a class="dropdown-item" style="font-weight: bold;" t-on-click="LeaveTodayItem">Leave Today (<t t-out="leavetoday"/>)</a>
+          <a class="dropdown-item" style="font-weight: bold;" t-on-click="LeaveUpcommingItem">Upcoming Leave (<t t-out="leaveupcomming"/>)</a>
+        </t>
+        <t t-else="">
+          <a class="dropdown-item" style="font-weight: bold;" t-on-click="LeaveTodayManagerItem">Leave Today (<t t-out="leavetoday"/>)</a>
+          <a class="dropdown-item" style="font-weight: bold;" t-on-click="LeaveUpcommingManagerItem">Upcoming Leave (<t t-out="leaveupcomming"/>)</a>
+        </t>
+        <div class="dropdown-divider" role="separator"/>
+
+        <a class="dropdown-item" style="font-weight: bold;">Birthday Today (<t t-out="birthdaytoday"/>)</a>
+        <t t-set="bdaytd" t-value="birthdaytoday"/>
+        <t t-if="bdaytd != 0">
+          <t t-foreach="getTodayBday()" t-as="element" t-key="element_index">
+            <span class="dropdown-item">
+              <t t-if="element.name" t-esc="element.name"/>
+              <span>   -   </span>
+              <i class="fa fa-paper-plane" t-att-emp_id='element.id' t-on-click="onClickWishHim"/>
+            </span>
+          </t>
+        </t>
+
+        <a class="dropdown-item" style="font-weight: bold;">Upcomming Birthday(<t t-out="birthdayupcomming"/>)</a>
+        <t t-set="bdayup" t-value="birthdayupcomming"/>
+        <t t-if="bdayup != 0">
+          <t t-foreach="getUpBday()" t-as="element" t-key="element_index">
+            <span class="dropdown-item">
+              <t t-out="element.name"/>
+              <span>   -   </span>
+              <t t-if="element.birthday" t-esc="element.birthday" />
+            </span>
+          </t>
+        </t>
+
+        <div class="dropdown-divider" role="separator"/>
+
+        <a class="dropdown-item" style="font-weight: bold;">Work Anniversary Today(<t t-out="anniversarytoday"/>)</a>
+        <t t-set="anntd" t-value="anniversarytoday"/>
+        <t t-if="anntd != 0">
+          <t t-foreach="getTodayWani()" t-as="element" t-key="element_index">
+            <span class="dropdown-item">
+              <t t-if="element.name" t-esc="element.name" />
+              <span>   -   </span>
+              <span class="fa fa-paper-plane" t-att-emp_id='element.id' t-on-click="onClickWishHimAnn"/>
+            </span>
+          </t>
+        </t>
+
+        <a class="dropdown-item" style="font-weight: bold;">Upcomming Work Anniversary(<t t-out="anniversaryupcomming"/>)</a>
+        <t t-set="upann" t-value="anniversaryupcomming"/>
+        <t t-if="upann != 0">
+          <t t-foreach="getUpWani()" t-as="element" t-key="element_index">
+            <span class="dropdown-item">
+              <t t-out="element.name"/>
+              <span>   -   </span>
+              <t t-if="element.birthday" t-esc="element.birthday" />
+            </span>
+          </t>
+        </t>
+      </t>
+    </Dropdown>
+  </t>
+
+</templates>

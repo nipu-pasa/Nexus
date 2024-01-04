@@ -1,0 +1,32 @@
+<odoo>
+    <data>
+        <record id="hr_leave_form_inherit" model="ir.ui.view">
+            <field name="name">Leave Form Custom</field>
+            <field name="model">hr.leave</field>
+            <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="replace">
+                    <field name="state" widget="statusbar" statusbar_visible="confirm,validate"/>
+                </xpath>
+                <xpath expr="//header" position="replace">
+                    <header>
+                        <button string="Confirm" name="action_confirm" states="draft" type="object" class="oe_highlight"/>
+                        <button string="Manager Approve" name="action_approve" type="object" class="oe_highlight" attrs="{'invisible': ['|', ('can_approve', '=', False), ('state', '!=', 'confirm')]}"/>
+                        <button string="Op Manager Approve" name="action_second_approve" type="object" class="oe_highlight" attrs="{'invisible': ['|', ('can_approve', '=', False), ('state', '!=', 'validate2')]}"/>
+                        <button string="HR Manager Approve" name="action_validate" states="validate1" type="object" groups="hr_holidays.group_hr_holidays_manager" class="oe_highlight"/>
+                        <button string="Refuse" name="action_refuse" type="object" attrs="{'invisible': ['|', ('can_approve', '=', False), ('state', 'not in', ('confirm','validate','validate1','validate2'))]}"/>
+                        <button string="Reset to Draft" name="action_draft" type="object" attrs="{'invisible': ['|', ('can_reset', '=', False), ('state', 'not in', ['confirm', 'refuse'])]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="confirm,validate"/>
+                        <field name="is_admin" invisible="1"/>
+                    </header>
+                </xpath>
+                <xpath expr="//field[@name='request_date_from']" position="attributes">
+                    <attribute name="attrs">{'readonly': ['&amp;', ('is_admin', '=', False), ('state', 'not in', ('confirm','draft'))]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='request_date_to']" position="attributes">
+                    <attribute name="attrs">{'readonly': ['&amp;', ('is_admin', '=', False), ('state', 'not in', ('confirm','draft'))]}</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

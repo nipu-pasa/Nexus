@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record model="ir.ui.view" id="view_member_number_configuration_tree">
+        <field name="name">view.member.number.configuration.tree</field>
+        <field name="model">member.number.configuration</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="start_number"/>
+                <field name="next_number"/>
+            </tree>
+        </field>
+    </record>
+     <record model="ir.ui.view" id="view_member_number_configuration_form">
+        <field name="name">view.member.number.configuration.form</field>
+        <field name="model">member.number.configuration</field>
+        <field name="arch" type="xml">
+            <form string="Member Number Configuration">
+                <sheet>
+                    <group>
+                        <field name="start_number" required="1"/>
+                        <field name="next_number"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_member_number_configuration">
+        <field name="name">Member Number Configuration</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">member.number.configuration</field>
+        <field name="binding_view_types">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_member_number_configuration"
+        name="Member Number Configuration"
+        action="action_member_number_configuration"
+        parent="membership.menu_marketing_config_association"
+        sequence="11"
+    />
+</odoo>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="view_contract_form_inherit" model="ir.ui.view">
+        <field name="name">hr.contract.form.inherit</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='job_id']" position="after">
+                <field name="tax_book_id"/>
+                <field name="join_month" required="1"/>
+                <field name="is_prob" />
+                <field name="end_prob_date" />
+                <field name="act_end_prob_date" />
+                <field name="end_prob_month" />
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="create_taxbook" string="Create Taxbook" type="object" class="oe_highlight" states="draft"/>
+                <button name="update_taxbook" string="New Taxbook" type="object" class="oe_highlight" states="open"/>
+                <button name="%(open_increase_salary_wizard)d" type="action" string="Update Salary" states="open"/>
+                <button name="%(open_mass_increase_salary_wizard)d" type="action" string="Mass Update Salary" states="open"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_tax_book_history" icon="fa-history" class="oe_stat_button" type="object">
+                    <field name="tax_book_count" widget="statinfo" string="Tax History"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='other']" position="after">
+                <page string="Salary Increment History" name="increase_salary">
+                    <field name="increase_line_ids">
+                        <tree string="Salary Increment History" editable="bottom" create="0">
+                            <field name="prev_sal"/>
+                            <field name="add_sal"/>
+                            <field name="effective_date" />
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//group[@name='salary']" position="inside">
+                <label for="basic_sal"/>
+                <div class="o_row">
+                    <field name="basic_sal" nolabel="1"/>
+                    <span>/ month</span>
+                </div>
+                <label for="da_allow"/>
+                <div class="o_row">
+                    <field name="da_allow" nolabel="1"/>
+                    <span>/ month</span>
+                </div>
+                <label for="comm_allow"/>
+                <div class="o_row">
+                    <field name="comm_allow" nolabel="1"/>
+                    <span>/ month</span>
+                </div>
+                <label for="trans_allow"/>
+                <div class="o_row">
+                    <field name="trans_allow" nolabel="1"/>
+                    <span>/ month</span>
+                </div>
+                <label for="pf_cmp"/>
+                <div class="o_row">
+                    <field name="pf_cmp" nolabel="1"/>
+                    <span>/ month</span>
+                </div>
+                <label for="gratuity"/>
+                <div class="o_row">
+                    <field name="gratuity" nolabel="1"/>
+                    <span>/ month</span>
+                </div>
+                <label for="lip"/>
+                <div class="o_row">
+                    <field name="lip" nolabel="1"/>
+                    <span>/ month</span>
+                </div>
+                <label for="per_hr_sal"/>
+                <div class="o_row">
+                    <field name="per_hr_sal" nolabel="1"/>
+                    <span>/ hour</span>
+                </div>
+                <label for="total_lip"/>
+                <div class="o_row">
+                    <field name="total_lip" nolabel="1"/>
+                    <span>/ Year</span>
+                </div>
+                <label for="cit"/>
+                <div class="o_row">
+                    <field name="cit" nolabel="1"/>
+                    <span>/ month</span>
+                </div>
+                <label for="ssfr"/>
+                <div class="o_row">
+                    <field name="ssfr" nolabel="1"/>
+                    <span>/ month</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+
+
