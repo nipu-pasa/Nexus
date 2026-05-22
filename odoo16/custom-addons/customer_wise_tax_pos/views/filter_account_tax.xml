@@ -1,5 +1,0 @@
-<odoo>
-    <record id="account.action_tax_form" model="ir.actions.act_window">
-        <field name="domain">[('tax_for','!=', 'pos')]</field>
-    </record>
-</odoo>

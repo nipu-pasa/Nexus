@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_tax_info,hr.tax.info,model_hr_tax_info,hr_payroll_community.group_hr_payroll_community_user,1,1,1,1
+access_hr_tax_line,hr.tax.line,model_hr_tax_line,hr_payroll_community.group_hr_payroll_community_user,1,1,1,1
+access_hr_tax_adjust,hr.tax.adjust,model_hr_tax_adjust,hr_payroll_community.group_hr_payroll_community_user,1,1,1,1
+access_hr_tax_history,hr.tax.history,model_hr_tax_history,hr_payroll_community.group_hr_payroll_community_user,1,1,1,1
+access_tax_slab,tax_slab,model_tax_slab,hr_payroll_community.group_hr_payroll_community_user,1,1,1,1
+access_tax_bracket,tax_bracket,model_tax_bracket,hr_payroll_community.group_hr_payroll_community_user,1,1,1,1
+
+
+access_payroll_batch_reports,payroll_batch_reports,model_payroll_batch_reports,hr_payroll_community.group_hr_payroll_community_user,1,1,1,1

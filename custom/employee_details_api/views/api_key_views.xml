@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="api_keys_tree_view" model="ir.ui.view">
+        <field name="name">api.keys.tree</field>
+        <field name="model">api.keys</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="key"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="api_keys_form_view" model="ir.ui.view">
+        <field name="name">api.keys.form</field>
+        <field name="model">api.keys</field>
+        <field name="arch" type="xml">
+            <form>
+                <group col="4">
+                    <field name="name"/>
+                    <field name="key"/>
+                </group>
+                <notebook colspan="4">
+                    <page string="API Call Log">
+                        <field name="api_calls">
+                            <tree create="0" edit="0" delete="0" default_order="id desc">
+                                <field name="api_key_id" invisible="1"/>
+                                <field name="ip_address"/>
+                                <field name="timestamp"/>
+                                <field name="request_method"/>
+                                <field name="endpoint"/>
+                                <field name="request_params"/>
+                                <field name="response_status"/>
+                                <field name="response_content"/>
+                                <field name="user_info"/>
+                                <field name="error_details"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_api_keys_view" model="ir.actions.act_window">
+        <field name="name">API Keys</field>
+        <field name="res_model">api.keys</field>
+        <field name="view_mode">tree,kanban,form</field>
+    </record>
+
+    <menuitem id="menu_action_api_keys_view" action="action_api_keys_view" parent="base.menu_custom" sequence="6" />
+
+</odoo>

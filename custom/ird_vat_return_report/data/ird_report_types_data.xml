@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate='0'>
+        <record id="type_sales_id" model="ird.report.types">
+            <field name="name">Sale</field>
+            <field name="default_code">sale</field>
+            <field name="string_type">बिक्री खाता</field>
+        </record>
+        <record id="type_sales_return_id" model="ird.report.types">
+            <field name="name">Sale Return</field>
+            <field name="default_code">sale_return</field>
+            <field name="string_type">बिक्री फिर्ता खाता</field>
+        </record>
+        <record id="type_purchase_id" model="ird.report.types">
+            <field name="name">Purchase</field>
+            <field name="default_code">purchase</field>
+            <field name="string_type">खरिद खाता</field>
+        </record>
+        <record id="type_purchase_return_id" model="ird.report.types">
+            <field name="name">Purchase Return</field>
+            <field name="default_code">purchase_return</field>
+            <field name="string_type">खरिद फिर्ता खाता</field>
+        </record>
+        <record id="type_vat_return_id" model="ird.report.types">
+            <field name="name">VAT Return</field>
+            <field name="default_code">vat_return</field>
+            <field name="string_type">मूल्य अभिबृध्दि कर</field>
+        </record>
+        <record id="type_count_transaction_id" model="ird.report.types">
+            <field name="name">Count Transaction</field>
+            <field name="default_code">count_tran</field>
+            <field name="string_type">Invoices-Bills Count</field>
+        </record>
+        <record id="type_lacs_transaction_id" model="ird.report.types">
+            <field name="name">1 Lakh Transaction</field>
+            <field name="default_code">lacs_tran</field>
+            <field name="string_type">Transactions Above One Lakh</field>
+        </record>
+    </data>
+</odoo>

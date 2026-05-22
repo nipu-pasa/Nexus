@@ -1,4 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_sms_automation,access.sms.automation,model_sms_automation,base.group_user,1,1,1,1
-access_send_xceltext_sms,access.send.xceltext.sms,model_send_xceltext_sms,,1,1,1,1
-access_xceltext_sms_default,access.xceltext.sms.default,model_xceltext_sms_default,,1,1,1,1

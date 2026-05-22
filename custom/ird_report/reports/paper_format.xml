@@ -1,0 +1,27 @@
+<odoo>
+    <record id="paperformat_euro_landscapes" model="report.paperformat"> 
+        <field name="name">European A4 Landscape</field> 
+        <field name="default" eval="True" /> 
+        <field name="format">A4</field> 
+        <field name="page_height">0</field> 
+        <field name="page_width">0</field> 
+        <field name="orientation">Landscape</field> 
+        <field name="margin_top">15.00</field> 
+        <field name="margin_bottom">0</field> 
+        <field name="margin_left">7</field> 
+        <field name="margin_right">7</field> 
+        <field name="header_line" eval="False" /> 
+        <field name="header_spacing">10</field> 
+        <field name="dpi">90</field> 
+    </record> 
+    <record id="ird_report.action_report_print_ird" model="ir.actions.report">
+        <field name="name">IRD Report</field>
+        <field name="model">ird.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ird_report.report_ird</field>
+        <field name="report_file">ird_report.report_ird</field>
+        <field name="paperformat_id" ref="ird_report.paperformat_euro_landscapes"/>
+        <field name="print_report_name">(object._get_report_base_filename())</field>
+        <field name="binding_model_id" ref=""/>
+    </record>
+</odoo>

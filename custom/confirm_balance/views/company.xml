@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="company_stamp_confirm_balance" model="ir.ui.view">
+            <field name="name">Company Stamp</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='color']" position="after">
+                    <field name="company_stamp" widget="image" class="float-left oe_avatar" string="Company Stamp"
+                        groups="base.group_no_one" />
+                    <field name="company_signature" widget="image" class="float-left oe_avatar" string="Company Signature"
+                        groups="base.group_no_one" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="user_signature_confirm_balance" model="ir.ui.view">
+            <field name="name">User Signature</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='signature']" position="before">
+                    <field name="user_signature" widget="image"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

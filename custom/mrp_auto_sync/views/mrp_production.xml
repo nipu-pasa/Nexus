@@ -1,0 +1,20 @@
+<odoo>
+    <record id="mrp_production_form_view_inherit_editable" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.editable</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view" />
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <xpath
+                expr="//page[@name='miscellaneous']//field[@name='location_dest_id'][@groups='stock.group_stock_multi_locations']"
+                position="replace">
+                <field name="location_dest_id"
+                    groups="stock.group_stock_multi_locations"
+                    options="{'no_create': True}"
+                    readonly="state == 'done'"
+                    force_save="1" />
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

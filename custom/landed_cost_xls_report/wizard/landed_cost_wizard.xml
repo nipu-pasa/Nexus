@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+        <record id='stock_landed_cost_wizard_form' model='ir.ui.view' >
+            <field name="name">stock.landed.cost.wizard.form</field>
+            <field name="model">stock.landed.cost.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Landed Cost Report">
+                <group>
+                    <group>
+                        <field name="fiscal_year"/>
+                        <field name="product_by" widget="radio"/>
+                        <field name="product_ids" widget="many2many_tags" invisible="product_by != 'product'"/>
+                        <field name="product_category" invisible="product_by != 'categ'"/>
+                    </group>
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="print_report" type="object" default_focus="1"
+                            string="Print" icon="fa-download" 
+                            class="oe_highlight"/>
+                    <button string="Cancel" class="oe_link" special="cancel" />
+                </footer>
+                </form>
+            </field>
+        </record>
+        <record model='ir.actions.act_window' id='stock_landed_cost_view_action'>
+            <field name="name">Landed Cost Report [Purchase]</field>
+            <field name="res_model">stock.landed.cost.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="stock_landed_cost_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+        <record id="stock_landed_cost_report_xlsx" model="ir.actions.report">
+            <field name="name">Landed Cost Report</field>
+            <field name="model">stock.landed.cost.wizard</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">landed_cost_xls_report.landed_cost_report.xlsx</field>
+            <field name="report_file">landed_cost_xls_report.landed_cost_report.xlsx</field>
+            <field name="print_report_name">Landed Cost Report</field>
+        </record>
+        <menuitem name="Landed Cost Report [Purchase]"
+                  parent="stock.menu_warehouse_report"
+                  id="menu_stock_landed_cost_report"
+                  action="stock_landed_cost_view_action"
+                  sequence="4"/>
+    </data>
+</odoo>

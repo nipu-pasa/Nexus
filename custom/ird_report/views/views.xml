@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>   
+    <record id="ird_report_wizard" model="ir.ui.view">
+        <field name="name">ird.report.wizard</field>
+        <field name="model">ird.report</field>
+        <field name="arch" type="xml">
+            <form string="IRD Report">
+                <div>
+                    <p class="oe_grey">
+                    Do You want to Print IRD  Report ?
+                    </p>
+                    <group>
+                    <field name="from_date" />
+                    <field name="to_date" />
+                </group>
+                </div>
+                <footer>
+                </footer>
+                <footer>
+                    <button name="print_ird_report" string="EXPORT PDF" class="oe_highlight" type="object" />
+                    <button special="cancel" string="Cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ird_report" model="ir.actions.act_window">
+        <field name="name">IRD Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">ird.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="ird_report_wizard"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="ird_report_menu" name="Materialised Report" 
+        action="action_ird_report" parent="account.menu_finance_reports"
+    />
+</odoo>     

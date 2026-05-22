@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Stock Picking Form View -->
+    <record id="view_picking_form_inherit_invoice_button" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.invoice.button</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <!-- Invoice Smart Button -->
+                <button 
+                    name="action_view_invoice_from_picking" 
+                    type="object" 
+                    class="btn btn-primary o_stat_button"
+                    invisible="invoice_count == 0 or state != 'done' or picking_type_code != 'outgoing' or has_sale_order == False">
+                    <i class="fa fa-file-invoice me-2" role="img"/>
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="invoice_count" string="Invoices"/>
+                        </span>
+                        <span class="o_stat_text">Invoices</span>
+                    </div>
+                </button>
+                <!-- Credit Note  -->
+                <button 
+                    name="action_view_credit_note_from_picking" 
+                    type="object" 
+                    class="btn btn-primary o_stat_button"
+                    invisible="credit_note_count == 0 or state != 'done' or picking_type_code != 'incoming' or has_sale_order == False">
+                    <i class="fa fa-file-invoice me-2" role="img"/>
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="credit_note_count" string="Cerdit Note"/>
+                        </span><![CDATA[]]>
+                        <span class="o_stat_text">Credit Note</span>
+                    </div>
+                </button>
+            </xpath>
+
+            <xpath expr="//button[7]" position="after">
+                <button 
+                    name="action_create_invoice_from_picking" 
+                    type="object" 
+                    class="btn-primary"
+                    invisible="invoice_count != 0 or state != 'done' or picking_type_code != 'outgoing' or has_sale_order == False">
+                    <span>Create Invoice</span>
+                </button>
+                <!-- Create Credit Note -->
+                <button 
+                    name="action_create_credit_note_from_picking" 
+                    type="object" 
+                    class="btn-primary"
+                    invisible="credit_note_count != 0 or state != 'done' or picking_type_code != 'incoming' or has_sale_order == False">
+                    <span>Credit Note</span>
+                </button>
+
+            </xpath>
+                
+        </field>
+    </record>
+</odoo>

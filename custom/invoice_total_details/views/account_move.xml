@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="total_qty_detail_account_move" model="ir.ui.view">
+            <field name="name">total.qty.detail.account.move.form.view</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//page[@id='invoice_tab']/group[1]" position="before">
+                    <group col="12">
+                        <group colspan="3">
+
+                        </group>
+                        <group colspan="4">
+                            <field name="total_qty" readonly="1" />
+
+
+                        </group>
+                        <group colspan="4">
+                            <!--<group>-->
+
+                            <!--</group>-->
+                            <group class="oe_subtotal_footer">
+                                <field name="total_sub_total" readonly="1" />
+                                <field name="total_trade_discount" readonly="1" />
+                            </group>
+
+
+                        </group>
+
+                    </group>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+  <data>
+    <template id="confirm_bal_report" name="confirm_bal_report">
+      <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="o">
+          <div class="header" />
+          <t t-call="web.external_layout">
+            <t t-set="company" t-value="res_company" />
+            <div class="row color-black" style="margin-top: 0px !important;">
+              <div class="col-12">
+                <div class="col-12 text-right">
+                  <strong>Date:</strong>
+                  <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')" />
+                </div>
+                <p>
+                  <br />
+                  <strong>To,</strong>
+                  <br />
+                  <strong>Party Name:</strong>
+                  <span t-esc="partner.name" />
+                  <br />
+                  <strong>Address:</strong>
+                  <span t-esc="partner.street" />
+                  <br />
+                  <strong>VAT/PAN:</strong>
+                  <span t-field="partner.vat" />
+                </p>
+              </div>
+            </div>
+            <br />
+            <center class="color-black">
+              <h5> Sub: Confirmation of Transaction and Account Balance <span t-esc="o.fiscal_year.name" /></h5>
+            </center>
+            <br />
+            <p class="color-black"> Dear Sir/Madam, </p>
+            <p class="color-black">With reference to the above subject, we are in the process of finalizing our statutory audit. Hence, you are requested to confirm the below details as per our ledger. </p>
+            <table class="table table-sm table-bordered">
+              <tbody>
+                <!-- Opening Balance -->
+                  <tr>
+                    <td>
+                      <strong>Opening Balance:</strong>
+                    </td>
+                    <td>
+                      <strong>
+                        <span t-esc="opening_value" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                      </strong>
+                      <i t-esc="opening_value_str"/>
+                    </td>
+                  </tr>                                    
+                <!--Sales Section-->
+                  <tr t-if="line_data.get('cust_amt_total_signed')">
+                    <td>
+                      <strong> Total Sales: </strong>
+                    </td>
+                    <td>
+                      <strong>
+                        <span t-esc="line_data.get('cust_amt_total_signed')" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                      </strong>
+                    </td>
+                  </tr>
+                  <tr t-if="line_data.get('cust_amt_untaxed_signed')">
+                    <td>
+                      <small>
+                        <i>Non Taxable Sales:</i>
+                      </small>
+                    </td>
+                    <td>
+                      <small>
+                        <i>
+                          <span t-esc="line_data.get('cust_amt_untaxed_signed')" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                        </i>
+                      </small>
+                    </td>
+                  </tr>
+                  <tr t-if="line_data.get('cust_taxable_amount')">
+                    <td>
+                      <small>
+                        <i>Taxable Sales: <b>(Transfer to Annex 13)</b></i>
+                      </small>
+                    </td>
+                    <td>
+                      <small>
+                        <i>
+                          <span t-esc="line_data.get('cust_taxable_amount')" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                        </i>
+                      </small>
+                    </td>
+                  </tr>
+                  <tr t-if="line_data.get('cust_amt_tax_signed')">
+                    <td>
+                      <small>
+                        <i>VAT Sales:</i>
+                      </small>
+                    </td>
+                    <td>
+                      <small>
+                        <i>
+                          <span t-esc="line_data.get('cust_amt_tax_signed')" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                        </i>
+                      </small>
+                    </td>
+                  </tr>
+                  <!-- Sales Return Section -->
+                  <tr t-if="line_data.get('cust_amt_total_signed_return')">
+                    <td>
+                      <strong>Total Sales Return: </strong>
+                    </td>
+                    <td>
+                      <strong>
+                        <span t-esc="line_data.get('cust_amt_total_signed_return')" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                      </strong>
+                    </td>
+                  </tr>
+                  <tr t-if="line_data.get('cust_amt_untaxed_signed_return')">
+                    <td>
+                      <small>
+                        <i>Non Taxable Sales Return:</i>
+                      </small>
+                    </td>
+                    <td>
+                      <small>
+                        <i>
+                          <span t-esc="line_data.get('cust_amt_untaxed_signed_return')" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                        </i>
+                      </small>
+                    </td>
+                  </tr>
+                  <tr t-if="line_data.get('cust_taxable_amount_return')">
+                    <td>
+                      <small>
+                        <i>Taxable Sales Return:</i>
+                      </small>
+                    </td>
+                    <td>
+                      <small>
+                        <i>
+                          <span t-esc="line_data.get('cust_taxable_amount_return')" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                        </i>
+                      </small>
+                    </td>
+                  </tr>
+                  <tr t-if="line_data.get('cust_amt_tax_signed_return')">
+                    <td>
+                      <small>
+                        <i>Sales Return VAT:</i>
+                      </small>
+                    </td>
+                    <td>
+                      <small>
+                        <i>
+                          <span t-esc="line_data.get('cust_amt_tax_signed_return')" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                        </i>
+                      </small>
+                    </td>
+                  </tr>
+                  <!--Purchase Section-->
+                  <tr t-if="line_data.get('supp_amt_total_signed')">
+                    <td>
+                      <strong>Total Purchase:</strong>
+                    </td>
+                    <td>
+                      <strong>
+                        <span t-esc="line_data.get('supp_amt_total_signed')" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                      </strong>
+                    </td>
+                  </tr>
+                  <tr t-if="line_data.get('supp_amt_untaxed_signed')">
+                    <td>
+                      <small>
+                        <i>Non Taxable Purchase :</i>
+                      </small>
+                    </td>
+                    <td>
+                      <small>
+                        <i>
+                          <span t-esc="line_data.get('supp_amt_untaxed_signed')" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                        </i>
+                      </small>
+                    </td>
+                  </tr>
+                  <tr t-if="line_data.get('supp_taxable_amount')">
+                    <td>
+                      <small>
+                        <i> Taxable Purchase: </i>
+                      </small>
+                    </td>
+                    <td>
+                      <small>
+                        <i>
+                          <span t-esc="line_data.get('supp_taxable_amount')" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                        </i>
+                      </small>
+                    </td>
+                  </tr>
+                  <tr t-if="line_data.get('supp_amt_tax_signed')">
+                    <td>
+                      <small>
+                        <i> VAT Purchase: </i>
+                      </small>
+                    </td>
+                    <td>
+                      <small>
+                        <i>
+                          <span t-esc="line_data.get('supp_amt_tax_signed')" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                        </i>
+                      </small>
+                    </td>
+                  </tr>
+                  <!--Purchase Return Section-->
+                  <tr t-if="line_data.get('supp_amt_total_signed_return')">
+                    <td>
+                      <strong>Purchase Return:</strong>
+                    </td>
+                    <td>
+                      <strong>
+                        <span t-esc="line_data.get('supp_amt_total_signed_return')" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                      </strong>
+                    </td>
+                  </tr>
+                  <tr t-if="line_data.get('supp_amt_untaxed_signed_return')">
+                    <td>
+                      <small>
+                        <i>Non Taxable Purchase Return</i>
+                      </small>
+                    </td>
+                    <td>
+                      <small>
+                        <i>
+                          <span t-esc="line_data.get('supp_amt_untaxed_signed_return')" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                        </i>
+                      </small>
+                    </td>
+                  </tr>
+                  <tr t-if="line_data.get('supp_taxable_amount_return')">
+                    <td>
+                      <small>
+                        <i> Taxable Purchase Return :</i>
+                      </small>
+                    </td>
+                    <td>
+                      <small>
+                        <i>
+                          <span t-esc="line_data.get('supp_taxable_amount_return')" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                        </i>
+                      </small>
+                    </td>
+                  </tr>
+                  <tr t-if="line_data.get('supp_amt_tax_signed_return')">
+                    <td>
+                      <small>
+                        <i> Purchase Return VAT: </i>
+                      </small>
+                    </td>
+                    <td>
+                      <small>
+                        <i>
+                          <span t-esc="line_data.get('supp_amt_tax_signed_return')" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                        </i>
+                      </small>
+                    </td>
+                  </tr>
+                  <!-- ======================================= -->
+                    <!--Closing Balance Secion-->
+                    <tr>
+                      <td>
+                        <strong> Closing Balance: </strong>
+                      </td>
+                      <td>
+                        <strong>
+                          <span t-esc="closing_value" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                        </strong>
+                        <i t-esc="closing_value_str"/>
+                      </td>
+                    </tr>
+              </tbody>
+            </table>
+            <div class="color-black">
+              <p>Please send us a copy of the document with your company’s stamp and signature of the authorised person within 2 working days. Please do the necessary as soon as possible. </p>
+            </div>
+            <p>Thanking You!</p>
+            <br />
+            <div class="row">
+              <t t-if="company.company_stamp">
+                <span class="img img-fluid" t-field="company.company_stamp" t-options-widget="&quot;image&quot;" t-options="{&quot;style&quot;: &quot;height:70px;width:100px&quot;}" />
+              </t>
+              <t t-if="o.env.user.user_signature">
+                <span class="img img-fluid" t-field="o.env.user.user_signature" t-options-widget="&quot;image&quot;" t-options="{&quot;style&quot;: &quot;width:150px&quot;}" />
+              </t>
+            </div>
+            <div class="row">
+              <div class="col-6 color-black" align="left">
+                <p align="left">......................................................</p>
+                <p>
+                  <b>For:</b>
+                  <t t-esc="company.name" />
+                  <br /> Account &amp; Finance Department
+                </p>
+              </div>
+              <div class="col-6 color-black" align="right">
+                <p align="right">......................................................</p>
+                <p>
+                  <b>For:</b>
+                  <t t-esc="partner.name" />
+                </p>
+              </div>
+            </div>
+            <div class="footer" />
+          </t>
+        </t>
+      </t>
+    </template>
+    </data>
+  </odoo>

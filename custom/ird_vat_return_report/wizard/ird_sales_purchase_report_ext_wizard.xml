@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ird_sales_purchase_report_ext_wizard_view" model="ir.ui.view">
+        <field name="name">ird.sales.purchase.report.ext.wizard.view</field>
+        <field name="model">ird.sales.purchase.report.ext.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Excel Report">
+                <div>
+                    <group>
+                        <group>
+                            <!-- <field name="fiscal_year" options="{'no_open': True}"/> -->
+                            <field name="date_period" widget='radio'/>
+                            <!-- <field name="year_bs" attrs="{'invisible':[('date_period','!=','monthly')], 'required':[('date_period','=','monthly')]}"/>
+                            <field name="nepali_months" attrs="{'invisible':[('date_period','!=','monthly')], 'required':[('date_period','=','monthly')]}"/> -->
+                            <field name="year_bs" invisible = "date_period != 'monthly'" required="date_period == 'monthly'"/>
+                            <field name="nepali_months" invisible = "date_period != 'monthly'" required="date_period == 'monthly'"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                        <group>
+                            <field name="invoice_type" widget="many2many_tags"/>
+                            <field name="company_id" required="0"/>
+                        </group>
+                    </group>
+                </div>
+                <footer>
+                    <button string="Generate Report" class="btn-primary" name="print_xls_report" type="object" />
+                    <button string="Cancel" class="btn-default" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_view_ird_sales_purchase_report_ext" model="ir.actions.act_window">
+        <field name="name">IRD Vat Return Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">ird.sales.purchase.report.ext.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="ird_sales_purchase_report_ext_wizard_view" />
+        <field name="target">new</field>
+    </record>
+
+    <record id="report_action_ird_sale_purchase_ext" model="ir.actions.report">
+        <field name="name">IRD Vat Return Report</field>
+        <field name="model">ird.sales.purchase.report.ext.wizard</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">ird_vat_return_report.report_ird.xlsx</field>
+        <field name="report_file">ird_vat_return_report.report_ird.xlsx</field>
+    </record>
+
+    <menuitem name="IRD Vat Return Report" id="action_view_ird_sales_purchase_report_ext_child_menu" parent="account.menu_finance_reports" sequence="112" action="action_view_ird_sales_purchase_report_ext"/>
+</odoo>

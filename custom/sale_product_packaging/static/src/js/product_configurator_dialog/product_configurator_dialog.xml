@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sale_product_packaging.ProductConfiguratorDialog" t-inherit="sale.ProductConfiguratorDialog" t-inherit-mode="extension" owl="1">
+        <xpath expr="//t[@t-set-slot='footer']" position="before">
+            <div t-if="state.packagings.length" class="mb-3">
+                <label class="form-label">Packaging</label>
+                <select class="form-select" t-on-change="_onPackagingIdChange" t-model="state.packagingId">
+                    <option t-foreach="state.packagings" t-as="pkg" t-key="pkg.id" t-att-value="pkg.id">
+                        <t t-out="pkg.name"/>
+                    </option>
+                </select>
+            </div>
+            <div class="container">
+                <div class="row">
+                    <div t-if="state.packagings.length" class="col-sm mb-3">
+                <label class="form-label">Packaging Quantity</label>
+                <input
+                    type="number"
+                    
+                    class="form-control"
+                    t-model="state.packagingQty"
+                    t-on-change="_onPackagingQtyChange"
+                />
+            </div>
+             <div class="col-sm mb-3">
+               
+                     <label class="form-label">Quantity:</label>
+        <input type="number"
+              
+                t-model="state.qty"
+                class="form-control"
+                t-on-change="_onCustomQuantityChange"/>
+
+            </div>
+
+                </div>
+            </div>
+            
+           
+        </xpath>
+    </t>
+</templates>

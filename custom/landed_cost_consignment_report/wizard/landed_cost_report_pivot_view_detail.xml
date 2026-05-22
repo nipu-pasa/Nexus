@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+       <record id="view_landed_consignment_report_pivot_detail_form" model="ir.ui.view">
+            <field name="name">landed.cost.report.pivot.detail.form</field>
+            <field name="model">landed.cost.report.pivot.detail</field>
+            <field name="arch" type="xml">
+                <form string=">LC Consignment Report Detail" create="false" edit="false" delete="0" duplicate="0">
+                    <sheet>
+                        <group cols="4">
+                            <group>
+                                <field name="purchase_name"/>
+                                <field name="product_id"/>
+                                <field name="date" />
+                                <field name="invoice_ref"/>
+                                <field name="partner_id"/>
+                                <field name="fc_value" />
+                                <field name="currency_id" />
+                                
+                            </group>
+                            <group>
+                                <field name="rate"/>
+                                <field name="qty"/>
+                                <field name="basic_amt"/>
+                                <field name="discount"/>
+                                <field name="custom_clearing"/>
+                                
+                                <field name="custom_duty"/>
+                                <field name="freight_india"/>
+                                <field name="insurance"/>
+                                <field name="lc_expense"/>
+                                <field name="load_unload"/>
+                                <field name="other_expenses"/>
+                                <field name="sea_freight"/>
+                                <field name="service_charge"/>
+                                <field name="tt_expense"/>
+                                <field name="freight_nepal"/>
+                                <field name="landed_cost_total"/>
+                                <field name="invoice_grand_total"/>
+                                
+                                <!-- <field name="total_"/> -->
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+	    </record>
+
+        <record id="view_landed_consignment_report_pivot_detail_list" model="ir.ui.view">
+            <field name="name">landed.consignment.report.pivot.detail.list</field>
+            <field name="model">landed.cost.report.pivot.detail</field>
+            <field name="arch" type="xml">
+                <list string="LC Consignment Report Detail" create="false" edit="false" delete="0" duplicate="0">
+                    <field name="product_id"/>
+                    <field name="purchase_name"/>
+                    <field name="date" />
+                    <field name="invoice_ref"/>
+                    <field name="partner_id"/>
+                    <field name="fc_value" />
+                    <field name="currency_id" />
+                    <field name="rate"/>
+                    <field name="qty"/>
+                    <field name="basic_amt"/>
+                    <field name="discount"/>
+                    <field name="custom_clearing"/>
+                    
+                    <field name="custom_duty"/>
+                    <field name="freight_india"/>
+                    <field name="insurance"/>
+                    <field name="lc_expense"/>
+                    <field name="load_unload"/>
+                    <field name="other_expenses"/>
+                    <field name="sea_freight"/>
+                    <field name="service_charge"/>
+                    <field name="tt_expense"/>
+                    <field name="freight_nepal"/>
+                    <field name="landed_cost_total"/>
+                    <field name="invoice_grand_total"/>
+                </list>
+            </field>
+        </record>
+         <record id="landed_cost_only_product_view_detail_form" model="ir.ui.view">
+            <field name="name">landed.cost.only.product.detail.form</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_normal_form_view"/>
+            <field name="arch" type="xml">
+               
+               <field name="landed_cost_ok" position="after">
+                    <field name="lc_f_name" options="{'no_create': True, 'no_create_edit':True}" required="landed_cost_ok" />
+                    <field name="lc_seq"/>
+               </field>
+            </field>
+        </record>
+
+        <record id="view_landed_consignment_report_pivot_pivot_detail" model="ir.ui.view">
+            <field name="name">LC Consignment Report: Pivot Detail</field>
+            <field name="model">landed.cost.report.pivot.detail</field>
+            <field name="arch" type="xml">
+                <pivot string="LC Consignment Report Detail">
+                    <field name="product_id" type="row"/>
+                    <field name="purchase_name" type="purchase_name"/>
+                    <field name="date" type="row"/>
+                    <field name="invoice_ref" type="row"/>
+                    <field name="partner_id" type="row"/>
+                    <field name="fc_value" type="measure"/>
+                    <field name="currency_id" type="row"/>
+                    <field name="rate" type="measure"/>
+                    <field name="qty" type="measure"/>
+                    <field name="basic_amt" type="measure"/>
+                    <field name="discount" type="measure"/>
+                    <field name="custom_clearing" type="measure"/>
+                    
+                    <field name="custom_duty" type="measure"/>
+                    <field name="freight_india" type="measure"/>
+                    <field name="insurance" type="measure"/>
+                    <field name="lc_expense" type="measure"/>
+                    <field name="load_unload" type="measure"/>
+                    <field name="other_expenses" type="measure"/>
+                    <field name="sea_freight" type="measure"/>
+                    <field name="service_charge" type="measure"/>
+                    <field name="tt_expense" type="measure"/>
+                    <field name="freight_nepal" type="measure"/>
+                    <field name="landed_cost_total" type="measure"/>
+                    <field name="invoice_grand_total" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+       
+
+</odoo>

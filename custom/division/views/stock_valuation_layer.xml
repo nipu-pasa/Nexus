@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Product Moves (Stock Move Line) List View -->
+        <record id="stock_valuation_layer_tree_add_division" model="ir.ui.view">
+            <field name="name">stock_valuation_layer_tree_add_division</field>
+            <field name="model">stock.valuation.layer</field>
+            <field name="inherit_id" ref="stock_account.stock_valuation_layer_tree" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='product_id']" position="after">
+                    <field name="division_id"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_order_form_add_boolean_field" model="ir.ui.view">
+        <field name="name">view_order_form_add_boolean_field</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list//field[@name='qty_to_invoice']"
+                position="after">
+                <field name="apply_packaging_from_wizard" optional="hide" />
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list//field[@name='product_uom_qty']"
+                position="replace">
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list//field[@name='product_packaging_qty']"
+                position="replace">
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list//field[@name='product_packaging_id']"
+                position="replace">
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list//field[@name='product_uom']"
+                position="after">
+                <field name="product_packaging_qty"
+                    invisible="not product_id or not product_packaging_id"
+                    groups="product.group_stock_packaging" optional="show" />
+                <field name="product_packaging_id" invisible="not product_id"
+                    context="{'default_product_id': product_id, 'list_view_ref':'product.product_packaging_tree_view', 'form_view_ref':'product.product_packaging_form_view'}"
+                    groups="product.group_stock_packaging" optional="show" />
+                <!-- <widget name="qty_at_date_widget" width="20px"/> -->
+                <field name="product_uom_qty"
+                    decoration-info="(not display_type and invoice_status == 'to invoice')"
+                    decoration-bf="(not display_type and invoice_status == 'to invoice')"
+                    context="{                                         'partner_id': parent.partner_id,                                         'quantity': product_uom_qty,                                         'pricelist': parent.pricelist_id,                                         'uom': product_uom,                                         'company_id': parent.company_id                                     }"
+                    readonly="is_downpayment" />
+            </xpath>
+
+        </field>
+    </record>
+
+
+</odoo>

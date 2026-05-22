@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Part of Nexus Incorporation Pvt. Ltd. See LICENSE for full copyright and licensing details.-->
+<odoo>
+	<data>
+        <record id="account_move_inherit_taxable" model="ir.ui.view">
+            <field name="name">account.move.inherit.taxable</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <field name="amount_residual" position="after">
+                    <field name="taxable_amt" invisible="1"/>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+        <record id="payment_method_khalti" model="payment.method">
+            <field name="name">Khalti</field>
+            <field name="code">khalti</field>
+            <field name="sequence">1</field>
+            <field name="image" type="base64" file="payment_khalti/static/description/icon.png"/>
+        </record>
+
+    <record id="payment_payment_provider_khalti" model="payment.provider">
+            <field name="name">Khalti/ E-Banking</field>
+            <field name="code">khalti</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="image_128" type="base64" file="payment_khalti/static/src/img/khalti-logo.png"/>
+            <field name="pre_msg"><![CDATA[
+                <p>You will be prompted with Khalti Payment page for payment information.</p>]]></field>
+            <field name="state">test</field>
+            <field name="khalti_key_public">dummy</field>
+            <field name="khalti_key_secret">dummy</field>   
+            <field name="payment_method_ids" eval="[(6, 0, [ref('payment_method_khalti')])]"/>
+            <field name="redirect_form_view_id" ref="payment_khalti.redirect_form"/>
+        </record>
+</odoo>

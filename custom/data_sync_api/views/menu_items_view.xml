@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_action_data_sync" name="Data Sync" sequence="10" web_icon="data_sync_api,static/description/icon.png"/>
+    <menuitem id="menu_action_data_sync_records" action="action_data_sync_view" name="Data Sync" parent="menu_action_data_sync" sequence="10" />
+    <menuitem id="delaer_config_menu" name="Configuration" parent="menu_action_data_sync" sequence="15" />
+    <menuitem id="delaer_api_config_menu" name="API Setting" action="action_api_config" parent="delaer_config_menu" sequence="10" />
+</odoo>

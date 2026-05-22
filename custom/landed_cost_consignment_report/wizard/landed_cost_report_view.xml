@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="landed_cost_consigment_report_wizard" model="ir.ui.view">
+            <field name="name">landed.cost.consigment.report.wizard</field>
+            <field name="model">landed.cost.consigment.report</field>
+            <field name="arch" type="xml">
+                <form string="Excel Report">
+                    <field name="state" invisible="1"/>
+                    <div>
+                         <group>
+                            <field name="landedcost_data" colspan="4" invisible="1"/>
+                            <field name="file_name" filename="landedcost_data" colspan="4"/>
+                        </group>
+                    </div>
+                    <div>
+                        <group>
+                            <group>
+                                <field name="start_date" />
+                            </group>
+                            <group>
+                                <field name="end_date"/>
+                            </group>
+                            <group>
+                                <field name="partner_id"  widget="many2many_tags"/>
+                                <!-- <field name="partner_id"/> -->
+                            </group>
+                            <group>
+                                <field name="origin"  widget="many2many_tags"/>
+                            </group>
+                            <!-- <group>
+                                <field name="invoice_type"/>
+                            </group> -->
+                            <!-- <group>
+                                <field name="partner_select"/>
+                            </group> -->
+                        </group>
+                    </div>
+                    <footer>
+                        <button string="Generate Report"
+                            class="btn-primary"
+                            name="action_landed_cost_consignment_report"
+                            type="object"/>
+                        <button string="Generate Pivot"
+                            class="btn-primary"
+                            name="open_lc_table"
+                            type="object"/>
+                            <!-- <button string="Generate Full Pivot"
+                            class="btn-primary"
+                            name="generate_pivot_detail_report"
+                            type="object"/> -->
+                        <button string="Cancel"
+                            class="btn-default"
+                            special="cancel" />
+                    </footer>
+                    <footer>
+                        <button special="cancel" string="Cancel" class="oe_highlight" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_view_landed_cost_consigment_report" model="ir.actions.act_window">
+            <field name="name">Landed Cost Consignment Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">landed.cost.consigment.report</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="landed_cost_consigment_report_wizard"/>
+            <field name="target">new</field>
+        </record>
+
+         <record id="landed_cost_consigment_detail_report_wizard" model="ir.ui.view">
+            <field name="name">landed.cost.consigment.detail.report.wizard</field>
+            <field name="model">landed.cost.consigment.detail.report</field>
+            <field name="arch" type="xml">
+                <form string="Excel Report">
+                    <field name="state" invisible="1"/>
+                    <div>
+                         <group>
+                            <field name="landedcost_detail_data" colspan="4" invisible="1"/>
+                            <field name="file_name" filename="landedcost_detail_data" colspan="4"/>
+                        </group>
+                    </div>
+                    <div>
+                        <group>
+                            <group>
+                                <field name="start_date" />
+                            </group>
+                            <group>
+                                <field name="end_date"/>
+                            </group>
+                            <group>
+                                <field name="partner_id" widget="many2many_tags"/>
+                            </group>
+                            <group>
+                                <field name="origin" widget="many2many_tags"/>
+                            </group>
+                            <!-- <group>
+                                <field name="invoice_type"/>
+                            </group> -->
+                            <!-- <group>
+                                <field name="partner_select"/>
+                            </group> -->
+                        </group>
+                    </div>
+                    <footer>
+                        <button string="Generate Report"
+                            class="btn-primary"
+                            name="action_landed_cost_consignment_detail_report"
+                            type="object"/>
+                        <button string="Generate Pivot"
+                            class="btn-primary"
+                            name="open_lc_detail_table"
+                            type="object"/>
+                            <!-- <button string="Generate Full Pivot"
+                            class="btn-primary"
+                            name="generate_pivot_detail_report"
+                            type="object"/> -->
+                        <button string="Cancel"
+                            class="btn-default"
+                            special="cancel" />
+                    </footer>
+                    <footer>
+                        <button special="cancel" string="Cancel" class="oe_highlight" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_view_landed_cost_consigment_detail_report" model="ir.actions.act_window">
+            <field name="name">Landed Cost Consignment Detail Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">landed.cost.consigment.detail.report</field>
+            <!-- <field name="view_type">form</field> -->
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="landed_cost_consigment_detail_report_wizard"/>
+            <field name="target">new</field>
+        </record>
+        <menuitem name="Landed Cost Detail Report"
+                  id="action_view_landed_cost_consigment_detail_report_child_menu"
+                  parent="account.menu_finance_reports"
+                  sequence="112"
+                  groups="account.group_account_user"
+                  action="action_view_landed_cost_consigment_detail_report"/>
+                  
+        <menuitem name="Landed Cost Report"
+                  id="action_view_landed_cost_consigment_report_child_menu"
+                  parent="account.menu_finance_reports"
+                  sequence="111"
+                  groups="account.group_account_user"
+                  action="action_view_landed_cost_consigment_report"/>
+</odoo>

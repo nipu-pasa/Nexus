@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Stock Picking Inherit Form View to Modify it -->
+        <record id="view_picking_form_inherit_division" model="ir.ui.view">
+            <field name="name">view.picking.form.inherit.division</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='origin']" position="after">
+                    <field name="division_id" readonly="state in ['cancel','done']"/>
+                    <field name="allowed_division_ids" invisible="1"/>
+                </xpath>
+
+
+                 <xpath expr="//notebook/page[@name='operations']/field[@name='move_ids_without_package']" position="attributes">
+                    <attribute name="readonly">(state == 'done' and is_locked) or division_id == False</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

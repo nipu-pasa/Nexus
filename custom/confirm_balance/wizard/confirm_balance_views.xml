@@ -1,0 +1,46 @@
+    <odoo>
+        <data>
+            <record id="confirm_balance_wizard_fy_form" model="ir.ui.view">
+                <field name="name">confirm.balance.wizard.fy.form</field>
+                <field name="model">confirm.balance</field>
+                <field name="arch" type="xml">
+                    <form string="Confirm Balance">
+                        <sheet>
+                            <group>
+                                <field name="company_id" invisible="1"/>
+                                <field name="fiscal_year"/>
+                                <field name="partner_id" invisible="1"/>                     
+                            </group>
+
+                            <footer>
+                                <button name="check_report" string="Print" type="object" default_focus="1" class="oe_highlight"/>
+                                <button string="Cancel" class="btn btn-secondary" special="cancel"/>
+                            </footer>
+
+                        </sheet>                  
+                    </form>
+                </field>
+            </record>
+    
+            <record id="action_open_confirm_balance_wizard" model="ir.actions.act_window">
+                <field name="name">Confirm Balance</field>
+                <field name="res_model">confirm.balance</field>
+                <field name="view_mode">form</field>
+                <field name="context">{'default_partner_id':active_id}</field>
+                <field name="target">new</field>
+            </record>
+    
+            <record id="confirm_balance_button" model="ir.ui.view">
+                <field name="name">Confirm Balance Button</field>
+                <field name="model">res.partner</field>
+                <field name="inherit_id" ref="base.view_partner_form"/>
+                <field name="arch" type="xml">
+                   <xpath expr="//sheet" position="before">
+                       <header>
+                           <button name="%(confirm_balance.action_open_confirm_balance_wizard)d" string="Confirm Balance" type="action" class="oe_highlight"></button>
+                       </header>
+                   </xpath>
+                </field>
+            </record>
+        </data>
+    </odoo>

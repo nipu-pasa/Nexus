@@ -1,0 +1,3 @@
+<odoo>
+    <menuitem id="root_leave_api_menu" name="Leave API Configuration" action="leave_api_actions" sequence="10"/>
+</odoo>

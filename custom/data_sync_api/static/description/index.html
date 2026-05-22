@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Sync Module</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        a {
+            text-decoration: none;
+            color: #007bff;
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: #0056b3;
+        }
+        .note {
+            background-color: #f0f0f0;
+            border-left: 4px solid #007bff;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        .code {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Data Sync Module</h1>
+        <p>Welcome to the Data Sync Module for Odoo. This module provides a flexible solution for synchronizing data between two Odoo instances.</p>
+        <div class="note">
+            <p><strong>Quick Note:</strong> This module assumes that both Odoo instances have XML-RPC enabled.</p>
+        </div>
+        <h2>Quick Links</h2>
+        <ul>
+            <li><a href="/web?#action=menu_action_data_sync_records">Data Sync</a> - Configure and run synchronization tasks.</li>
+            <li><a href="/web?#action=action_api_config">API Configuration</a> - Configure API settings for connecting to the target Odoo instance.</li>
+        </ul>
+        <h2>Configuration</h2>
+        <p>Configuration steps:</p>
+        <ol>
+            <li>Create an API configuration record (`Settings -> Configuration -> API Setting`) with details of the target Odoo instance's XML-RPC settings.</li>
+            <li>Define synchronization tasks (`Data Sync -> Data Sync`) specifying source and destination models, field mappings, batch size, and other options.</li>
+            <li>Optionally, define custom domain filters and authentication credentials as needed.</li>
+        </ol>
+        <h2>Usage</h2>
+        <p>Follow these steps to use the Data Sync Module:</p>
+        <ol>
+            <li>Configure synchronization tasks by specifying the source and destination models, along with the desired field mappings.</li>
+            <li>Run synchronization tasks manually from the interface (`Data Sync -> Data Sync`) or schedule them to run periodically using Odoo's scheduled actions.</li>
+            <li>Monitor synchronization progress and logs from the interface (`Data Sync -> Data Sync`).</li>
+        </ol>
+        <h2>Documentation</h2>
+        <p>For detailed instructions on installation, configuration, and usage, please refer to the README file included with this module.</p>
+        <h2>License</h2>
+        <p>This module is licensed under the GNU Affero General Public License v3.0. See the LICENSE file for more details.</p>
+        <h2>Support</h2>
+        <p>If you encounter any issues or have questions, please contact the maintainers or open an issue on GitHub.</p>
+        <p>Thank you for using the Data Sync Module!</p>
+    </div>
+</body>
+</html>

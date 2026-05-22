@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="account_move_division_view_tree" model="ir.ui.view">
+            <field name="name">account.move.inherit.tree</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_tree" />
+            <field name="arch" type="xml">
+                <field name="company_id" position="after">
+                    <field name="division_id" optional="hide" />
+                </field>
+            </field>
+        </record>
+
+        <record id="account_move_division_view_tree1" model="ir.ui.view">
+            <field name="name">account.move.inherit.tree1</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_invoice_tree" />
+            <field name="arch" type="xml">
+                <field name="company_id" position="after">
+                    <field name="division_id" optional="hide" />
+                </field>
+            </field>
+        </record>
+
+        <record id="account_payment_division_view_tree" model="ir.ui.view">
+            <field name="name">account.payment.inherit.tree</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_tree" />
+            <field name="arch" type="xml">
+                <field name="name" position="after">
+                    <field name="division_id" optional="hide" />
+                </field>
+            </field>
+        </record>
+
+        <record id="account_move_line_division_view_form" model="ir.ui.view">
+            <field name="name">account.move.line.inherit.form</field>
+            <field name="model">account.move.line</field>
+            <field name="inherit_id" ref="account.view_move_line_form" />
+            <field name="arch" type="xml">
+                <field name="partner_id" position="after">
+                    <field name="division_id" />
+                </field>
+            </field>
+        </record>
+
+        <record id="account_move_line_division_view_tree2" model="ir.ui.view">
+            <field name="name">account.move.line.inherit.tree2</field>
+            <field name="model">account.move.line</field>
+            <field name="inherit_id" ref="account.view_move_line_tree" />
+            <field name="arch" type="xml">
+                <field name="company_id" position="after">
+                    <field name="division_id" optional="hide" />
+                </field>
+            </field>
+        </record>
+    
+        <record id="view_move_form_inherit_division" model="ir.ui.view">
+            <field name="name">view.move.form.inherit.division</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form" />
+            <field name="arch" type="xml">
+                <field name="partner_bank_id" position="after">
+                    <field name="division_id" readonly="state != 'draft'"/>
+                </field>
+                <xpath expr="//field[@name='line_ids']//list//field[@name='partner_id']" position="after">
+                    <field name="division_id"/>
+                </xpath>
+                <xpath expr="//field[@name='invoice_line_ids']//list//field[@name='partner_id']" position="after">
+                    <field name="division_id" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='line_ids']" position="attributes">
+                    <attribute name="context">{'division_id' : division_id}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='invoice_line_ids']" position="attributes">
+                    <attribute name="context">{'division_id' : division_id}</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_move_line_tree_inherit_division" model="ir.ui.view">
+            <field name="name">view.move.line.tree.inherit.division</field>
+            <field name="model">account.move.line</field>
+            <field name="inherit_id" ref="account.view_move_line_tree" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="division_id" readonly= "[('parent_state', '=' , 'posted')]" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_move_line_order_filter_inherit_division11" model="ir.ui.view">
+            <field name="name">move.line.filter.inherit.division</field>
+            <field name="model">account.move.line</field>
+            <field name="inherit_id" ref="account.view_account_move_line_filter" />
+            <field name="arch" type="xml">
+                <xpath expr="//group" position="inside">
+                    <filter string="Division" name="division" domain="[]" context="{'group_by':'division_id'}" />
+                </xpath>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

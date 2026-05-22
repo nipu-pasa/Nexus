@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="res_config_settings_view_form_sync_b" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.sync.b</field>
+            <field name="model">res.config.settings</field>
+            <field name="priority">99</field>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//app[@name='general_settings']" position="inside">
+                    <block title="Auto Sync Database Data" id="db_b_sync_settings">
+                        <setting string="Auto Sync">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="auto_sync" string="Auto Sync" class="col-lg-3 o_light_label"/>
+                                    <field name="auto_sync"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="sync_b_url" string="URL" class="col-lg-3 o_light_label"/>
+                                    <field name="sync_b_url" placeholder="https://database-b.example.com"/>
+                                </div>
+                                <div class="row">
+                                    <label for="sync_b_db" string="Name" class="col-lg-3 o_light_label"/>
+                                    <field name="sync_b_db" placeholder="db_b_production"/>
+                                </div>
+                                <div class="row">
+                                    <label for="sync_b_login" string="Login" class="col-lg-3 o_light_label"/>
+                                    <field name="sync_b_login" placeholder="sync_user@example.com"/>
+                                </div>
+                                <div class="row">
+                                    <label for="sync_b_api_key" string="API Key" class="col-lg-3 o_light_label"/>
+                                    <field name="sync_b_api_key" password="True"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

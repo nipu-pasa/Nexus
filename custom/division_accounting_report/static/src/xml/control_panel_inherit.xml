@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates id="template" xml:space="preserve">
+   <t t-name="division_accounting_report.AccountDivisionDropdown">
+        <Dropdown
+            menuClass="'account_report_filter analytic'"
+        >
+            <button class="btn btn-secondary">
+                <i class="fa fa-folder-open me-1"/>Division
+            </button>
+
+            <t t-set-slot="content">
+                <div class="dropdown-item gap-2 align-items-center">
+                    <label>Division</label>
+                    <MultiRecordSelector
+                        t-props="{
+                            resModel: 'res.division',
+                            resIds: controller.options.division_ids,
+                            domain: (controller.options.user_division_ids &amp;&amp; controller.options.user_division_ids.length)
+                            ? [['id','in', controller.options.user_division_ids]]
+                            : [['id','=', 0]],
+                            update: (resIds) => filterClicked({ optionKey: 'division_ids', optionValue: resIds, reload: true }),
+                        }"
+                    />
+                </div>
+            </t>
+        </Dropdown>
+    </t>
+
+    <t t-name="division_accounting_report.AccountDivisionFilters" t-inherit="nexus_account_reports.AccountReportFiltersCustomizable" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='hasFiscalPositionFilter']" position="after">
+            <div id="filter_division" class="filter_division">
+                <t t-call="division_accounting_report.AccountDivisionDropdown"/>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="division_accounting_report.AccountDivisionFilters"
+        t-inherit="nexus_account_reports.PartnerLedgerFilters"
+        t-inherit-mode="extension">
+        <xpath expr="//div[@id='filter_partner']" position="after">
+            <t t-if="'division_ids' in controller.options">
+                <div id="filter_division" class="filter_division">
+                    <t t-call="division_accounting_report.AccountDivisionDropdown"/>
+                </div>
+            </t>
+        </xpath>
+    </t>
+
+    <t t-name="division_accounting_report.AgedDivisionFilters"
+        t-inherit="nexus_account_reports.AgedPartnerBalanceFilters"
+        t-inherit-mode="extension">
+        <xpath expr="//div[@id='filter_partner']" position="after">
+            <t t-if="'division_ids' in controller.options">
+            <div id="filter_division" class="filter_division">
+                <t t-call="division_accounting_report.AccountDivisionDropdown"/>
+            </div>
+            </t>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sale_product_packaging.productspackaging_product" t-inherit="sale.Product" t-inherit-mode="extension" owl="1">
+        <xpath expr="//td[3]" position="replace">
+    </xpath>
+    </t>
+    <t t-name="sale_product_packaging.productspackaging_productlist"
+    t-inherit="sale.ProductList" t-inherit-mode="extension" owl="1">
+        <xpath expr="//table/thead/tr/th[2]" position="replace">
+    </xpath>
+    </t>
+</templates>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Inherit the original template -->
+    <template id="question_container" inherit_id="survey.question_container">
+        <xpath expr="//t[@t-set='display_question']" position="replace">
+        <t t-set="display_question"
+           t-value="survey.questions_layout == 'page_per_question'
+                    or survey.questions_selection == 'random'
+                    or (survey.questions_layout == 'one_page' and not question.triggering_answer_id)
+                    or (survey.questions_layout == 'page_per_section' and (not question.triggering_answer_id
+                    or any(triggering_answer in selected_answers for triggering_answer in triggering_answers_by_question[question.id])))"/>
+        </xpath>
+        <xpath expr="//div[@t-att-id='question.id']" position="attributes">
+            <attribute name="t-att-data-required">
+                display_question and question.constr_mandatory
+            </attribute>
+        </xpath>
+    </template>
+</odoo>

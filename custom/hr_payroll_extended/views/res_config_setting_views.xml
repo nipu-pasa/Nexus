@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.hr.payroll.contract</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="100"/>
+        <field name="inherit_id" ref="hr_payroll_community.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='Payroll']" position="inside">
+
+                <block title="Contract" name="hr_payroll_contract_block">
+                    <setting help="Duration of probation for new employees." id="probation_period_setting">
+                        <div class="d-flex align-items-center">
+                            <label for="probation_period" class="o_light_label">Probation Period</label>
+                            <field name="probation_period" class="ml16"/>
+                        </div>
+                    </setting>
+                </block>
+
+                <block title="Tax Calculation" name="hr_payroll_tax_block">
+
+                    <setting help="Select the applicable tax slab (single) for calculating income tax." id="single_tax_slab_setting">
+                        <div class="d-flex align-items-center">
+                            <label for="single_tax_slab" class="o_light_label">Tax Slab (Single)</label>
+                            <field name="single_tax_slab" class="ml16"/>
+                        </div>
+                    </setting>
+
+                    <setting help="Select the applicable tax slab (married) for calculating income tax." id="couple_tax_slab_setting">
+                        <div class="d-flex align-items-center">
+                            <label for="couple_tax_slab" class="o_light_label">Tax Slab (Married)</label>
+                            <field name="couple_tax_slab" class="ml16"/>
+                        </div>
+                    </setting>
+
+                    <setting help="Maximum threshold for Social Security Fund (SSF) deductions." id="ssf_threshold_setting">
+                        <div class="d-flex align-items-center">
+                            <label for="maximum_deduction_threshold" class="o_light_label">Maximum SSF Threshold</label>
+                            <field name="maximum_deduction_threshold" class="ml16"/>
+                        </div>
+                    </setting>
+
+                    <setting help="Maximum threshold for Insurance Premium." id="insurance_threshold_setting">
+                        <div class="d-flex align-items-center">
+                            <label for="maximum_insurance_premium" class="o_light_label">Maximum Insurance Premium Threshold</label>
+                            <field name="maximum_insurance_premium" class="ml16"/>
+                        </div>
+                    </setting>
+
+                    <setting help="Maximum threshold for Medical Insurance." id="medical_threshold_setting">
+                        <div class="d-flex align-items-center">
+                            <label for="maximum_medical_insurance" class="o_light_label">Maximum Medical Insurance Threshold</label>
+                            <field name="maximum_medical_insurance" class="ml16"/>
+                        </div>
+                    </setting>
+
+                    <setting help="Enable a tax credit of 10% to the tax liability for individual women." id="female_rebate_setting">
+                        <div class="d-flex align-items-center">
+                            <label for="enable_female_rebate" class="o_light_label">Enable Female Tax Credit</label>
+                            <field name="enable_female_rebate" class="ml16"/>
+                        </div>
+                    </setting>
+
+                </block>
+
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

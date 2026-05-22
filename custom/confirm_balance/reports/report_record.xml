@@ -1,0 +1,26 @@
+<odoo>
+    <record id="paperformat_balance_confirm" model="report.paperformat">
+        <field name="name">Balance Confirmation A4</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">40</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">10</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="confirm_balance_report" model="ir.actions.report">
+        <field name="name">Customer Balance Report</field>
+        <field name="model">res.partner</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">confirm_balance.confirm_bal_report</field>
+        <field name="report_file">confirm_balance.confirm_bal_report</field>
+        <field name="paperformat_id" ref="confirm_balance.paperformat_balance_confirm"/>
+        <field name="print_report_name">(object.name+'-Balance Confirmation')</field>
+        <field name="binding_model_id" ref=""/>
+    </record>
+</odoo>

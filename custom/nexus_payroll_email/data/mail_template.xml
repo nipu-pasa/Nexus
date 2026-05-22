@@ -1,0 +1,24 @@
+<?xml version="1.0" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="email_template_for_my_payroll" model="mail.template">
+            <field name="name">Payslip: Send by email</field>
+            <field name="model_id" ref="hr_payroll_community.model_hr_payslip"/>
+            <field name="email_from">"{{ object.company_id.name }}" &lt;{{ (object.company_id.email or user.email) }}&gt;</field>
+            <field name="email_to">{{object.employee_id.work_email}}</field>
+            <field name="subject">{{ object.name }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Dear <t t-out="object.employee_id.name"/>,<br /><br />
+                        Please find  <t t-out="object.name"/> attached with this mail.<br /><br />
+                        Thank You<br /><br />
+                        <t t-out="object.user_id.company_id.name"/>
+                    </p>
+                </div>
+            </field>
+            <field name="report_template_ids" eval="[(4, ref('hr_payroll_community.hr_payslip_report_action'))]"/>
+            <field name="auto_delete" eval="False"/>
+        </record>
+    </data>
+</odoo>

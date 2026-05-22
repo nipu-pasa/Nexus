@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="dealer_management_form_view" model="ir.ui.view">
+        <field name="name">dealer.management.form.view</field>
+        <field name="model">dealer.management</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+
+                    <notebook>
+                        <page name="Dealer">
+                            <field name="notebook_ids">
+                                <list editable="bottom">
+                                    <field name="categ_id"/>
+                                    <field name="yearly_discount"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dealer_management_list_view" model="ir.ui.view">
+        <field name="name">dealer.management.form.view</field>
+        <field name="model">dealer.management</field>
+        <field name="arch" type="xml">
+            <list string="Dealers">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_dealer_management" model="ir.actions.act_window">
+        <field name="name">Dealer</field>
+        <field name="res_model">dealer.management</field>
+        <field name="binding_view_types">list</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    
+    <menuitem
+        id="menu_dealer_management"
+        name="Dealer"
+        action="action_dealer_management"
+        sequence="4"
+        parent="sale.menu_sale_config"/>
+         
+</odoo> 

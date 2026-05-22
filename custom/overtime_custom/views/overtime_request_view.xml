@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="overtime_request_form_hide_project" model="ir.ui.view">
+        <field name="name">overtime.request.form.hide.project</field>
+        <field name="model">hr.overtime</field>
+        <field name="inherit_id" ref="nexus_hr_overtime.hr_overtime_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='project_id']/ancestor::group[1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='task_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='leave_type_id']/ancestor::group[1]" position="attributes">
+                <attribute name="groups"></attribute>
+                <attribute name="invisible">1</attribute>
+                <attribute name="required">0</attribute>
+            </xpath>
+
+            <xpath expr="//div[@name='validity_label']" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <attribute name="required">0</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='date_from']" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <attribute name="required">0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date_to']" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <attribute name="required">0</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='ot_lines']" position="attributes">
+                <attribute name="string">Overtime Line</attribute>
+            </xpath>
+            <xpath expr="//field[@name='manager_id']" position="after">
+                <field name="date" readonly="1" />
+                <field name="total_hour" widget="float_time" />
+            </xpath>
+            <xpath
+                expr="//page[@name='ot_lines']/field[@name='timesheet_ids']/list/field[@name='name']"
+                position="after">
+                <field name="ot_type" />
+            </xpath>
+            <xpath
+                expr="//page[@name='ot_lines']/field[@name='timesheet_ids']/list/field[@name='unit_amount']"
+                position="attributes">
+                <attribute name="string">Total Hours</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="overtime_request_tree_hide_project_task" model="ir.ui.view">
+        <field name="name">overtime.request.tree.hide.project.task</field>
+        <field name="model">hr.overtime</field>
+        <field name="inherit_id" ref="nexus_hr_overtime.hr_overtime_view_list" />
+        <field name="arch" type="xml">
+
+            <xpath expr="//list/field[@name='project_id']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//list/field[@name='task_id']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//list/field[@name='employee_id']" position="after">
+                <field name="total_hour" widget="float_time" string="Total Hours" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

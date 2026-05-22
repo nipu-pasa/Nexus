@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ird_report_types_view_tree" model="ir.ui.view">
+        <field name="name">ird.report.types.view.tree</field>
+        <field name="model">ird.report.types</field>
+        <field name="arch" type="xml">
+            <list string="IRD Report Types" editable="bottom">
+                <field name="name"/>
+                <field name="default_code"/>
+                <field name="string_type"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_ird_report_types_view_tree" model="ir.actions.act_window">
+        <field name="name">IRD Report Types</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">ird.report.types</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="ird_report_types_view_tree"/>
+    </record>
+    <menuitem name="IRD Report Types" id="menu_ird_report_types_view_tree" parent="account.account_invoicing_menu" sequence="10" action="action_ird_report_types_view_tree" />
+</odoo>

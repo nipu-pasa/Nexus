@@ -1,0 +1,56 @@
+<odoo>
+    <!--Views -->
+
+    <record id="view_leave_api_configuration_tree" model="ir.ui.view">
+        <field name="name">leave.api.configuration.tree</field>
+        <field name="model">leave.api.configuration</field>
+        <field name="arch" type="xml">
+            <tree string="Leave API Configuration">
+                <field name="name"/>
+                <field name="server"/>
+                <field name="port"/>
+                <field name="database"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_leave_api_configuration_form" model="ir.ui.view">
+        <field name="name">leave.api.configuration.form</field>
+        <field name="model">leave.api.configuration</field>
+        <field name="arch" type="xml">
+            <form string="Leave API Configuration">
+                <header>
+                    <button name="test_connection" string="Test Connection" type="object" class="oe_highlight"/>
+                    <button name="import_leave_details" string="Import Leaves" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-success alert-dismissible" invisible="not context.get('show_message',False)">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">X</a>
+                        <strong>Success!</strong> Device Connected Successfully
+                    </div>
+                    <group>
+                        <field name="name"/>
+                        <field name="server"/>
+                        <field name="port"/>
+                        <field name="user"/>
+                        <field name="password" password="True"/>
+                        <field name="database"/>
+                        <field name="time_difference"/>
+                        <field name="date_threshold"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="leave_api_actions" model="ir.actions.act_window">
+        <field name="name">Leave API Configurations</field>
+        <field name="res_model">leave.api.configuration</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help">This view shows leave api configurations</field>
+    </record>
+
+
+</odoo>

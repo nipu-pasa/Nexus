@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_move_form_inherit" model="ir.ui.view">
+        <field name="name">account.move.form.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='team_id']" position="after">
+                <field name="dealer_name"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- To get Dealer on Group By on Invoice -->
+    <record id="view_account_invoice_filter_inherit_dealer" model="ir.ui.view">
+        <field name="name">account.move.filter.inherit.dealer</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/group/filter[1]" position="after">
+                <filter name="dealer_group" string="Dealer" context="{'group_by':'dealer_name'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_invoice_report_search_pivot_dealer_name" model="ir.ui.view">
+        <field name="name">view.account.invoice.report.pivot.add.dealer</field>
+        <field name="model">account.invoice.report</field>
+        <field name="inherit_id" ref="account.view_account_invoice_report_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/group/filter[2]" position="after">
+                <filter string="Dealer" name="dealer" context="{'group_by':'dealer_name'}"/>
+            </xpath>
+       
+        </field>
+    </record>
+
+</odoo>

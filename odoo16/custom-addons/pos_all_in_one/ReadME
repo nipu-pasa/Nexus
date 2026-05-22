@@ -1,9 +1,0 @@
-Version 16.0.0.1 : (18/01/2023)
-   -- when we create customer from pos at that time get an error fixed that issue.
-
-Version 16.0.0.2 : (27/02/2023)
-   Improvemnt:
-      - Add Payment Reference functionality in our module.
-      
-=> 16.0.0.3 : Improved an index as per latest improvements.
-	- Add Payment Reference functionality in our module index.

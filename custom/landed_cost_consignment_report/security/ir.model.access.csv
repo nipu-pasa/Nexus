@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+landed.cost.report.pivot.access,landed_cost_report_pivot_access,model_landed_cost_report_pivot,base.group_user,1,1,1,1
+landed.cost.report.pivot.detail.access,landed_cost_report_pivot_detail_access,model_landed_cost_report_pivot_detail,base.group_user,1,1,1,1
+access_landed_cost_consigment_report,access.landed.cost.consigment.report,model_landed_cost_consigment_report,account.group_account_user,1,1,1,1
+access_landed_cost_consigment_detail_report,access.landed.cost.consigment.detail.report,model_landed_cost_consigment_detail_report,account.group_account_user,1,1,1,1

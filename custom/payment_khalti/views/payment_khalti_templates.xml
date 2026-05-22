@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="redirect_form">
+        <form t-att-action="api_url" method="get">
+            <input type="hidden" name="pidx" t-att-value="pidx"/>
+        </form>
+    </template>
+
+
+    <template id="sucess_page_khalti" name="User  Received">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <div class="container">
+                    <div clas="row">
+                        <h3>
+                            <i style="text-align: center" class="fa fa-check-circle fa-2x text-success" role="img" aria-label="Success" title="Success"/>
+                        </h3>
+                        <h3 class="text-center">
+                            Thank you. We have received your request.</h3>
+                        <br/>
+                        <br/>
+                        <p class="text-center"> We will review and get back to you as soon as possible.
+                            You will receive an email confirming the status of your request.</p>
+                        <br/>
+                        <p class="text-center">If you need any help, visit <a href="https://xlabglobal.com/create-ticket">our helpdesk.</a>
+                            <br/>In the service of customer,<br/>xLab
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="payment_khalti_fail" name="Khalti: Payment Fail">
+        <script>
+		function goBack() {
+			window.location.href = '/shop/payment';
+			}
+        </script>
+        <t t-call="website.layout">
+            <div id="wrap">
+                <div class="oe_structure"/>
+                <div class="container">
+                    <h1>OOPS!!!!!!</h1>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="alert alert-danger">
+                                <button type="button" class="close" data-dismiss="alert">&amp;times;
+                                </button>
+                                <p>Sorry !!!<br/>
+								Dear Customer,<br/>
+								Due to Server Error Your Payment Can't be Register.Please Try Again</p>
+                                <br/>
+                                <button class="btn btn-primary" onclick="goBack()">Pay Again</button>
+                                <br/>
+                                <br/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="oe_structure" />
+            </div>
+        </t>
+    </template>
+</odoo>

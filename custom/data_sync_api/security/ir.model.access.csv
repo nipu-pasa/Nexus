@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_api_config,api_config,model_api_config,base.group_user,1,1,1,
+access_data_sync,data_sync,model_data_sync,base.group_user,1,1,1,0
+access_data_sync_field_mapping,data_sync_field_mapping,model_data_sync_field_mapping,base.group_user,1,1,1,1

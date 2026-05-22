@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="hr_contract_view_form">
+        <field name="name">hr.contract.view.form.inherit.overtime</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_payroll_extended.hr_contract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='salary']" position="after">
+                <group string="Overtime">
+                    <label for="overtime_rate_normal"/>
+                    <div class="o_row" name="overtime_rate_normal">
+                        <field name="overtime_rate_normal"/>
+                        <span>/hour</span>
+                    </div>
+                    <label for="overtime_rate_weekend"/>
+                    <div class="o_row" name="overtime_rate_weekend">
+                        <field name="overtime_rate_weekend"/>
+                        <span>/hour</span>
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
